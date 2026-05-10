@@ -92,4 +92,11 @@
 - [x] Add Print/PDF workflow controls that trigger browser print and present PDF-ready report package context.
 - [x] Add XLS export workflow that downloads a spreadsheet-compatible CSV/XLS-style report file from current report data.
 - [x] Validate report buttons, export behavior, route navigation, and production build.
-- [ ] Save a checkpoint after the report-output workflow expansion is complete.
+- [x] Save a checkpoint after the report-output workflow expansion is complete.
+
+## Print/PDF Button Visibility Fix
+
+- [x] Inspect the current Reporting Hub output controls to identify why the Print/PDF action is not obvious.
+- [x] Add a prominent, clearly labeled Print / PDF button near the top of the Reporting Hub and inside the report output console.
+- [x] Ensure the Print / PDF button triggers the existing browser print workflow.
+- [x] Validate the button visually in the live preview, run the production build, and save a checkpoint.

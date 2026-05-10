@@ -29,3 +29,11 @@ The CTO / Technology Leadership dashboard loaded successfully through the direct
 - Print/PDF workflow was verified by triggering the browser print dialog from the Reporting Hub PDF control.
 - XLS workflow initially produced an empty browser download because the object URL was revoked too quickly; the cleanup was delayed and the workflow was revalidated.
 - Final XLS validation produced `/home/ubuntu/Downloads/executive-report-package.xls` with 3,961 bytes of Excel-compatible report content.
+
+## Print/PDF Button Visibility Validation
+
+The Reporting Hub was updated so the Print/PDF workflow now appears as a high-contrast amber `Print / Save PDF` action directly in the page header next to the report system selector. The inline report output console was also updated from a low-contrast `PDF` label to a clearer amber `Print / PDF` button, and the bottom Export-Ready Outputs action now uses the same amber treatment.
+
+Production validation completed successfully with `pnpm build`. Vite and the server bundle both completed, and the only build message was the existing large-chunk advisory rather than a blocking error.
+
+Live browser validation at `/reporting` confirmed that the header-level `Print / Save PDF` button is visible above the fold, visually distinct from the cyan command controls, and exposed as an accessible button with the label `Print this report or save it as PDF`. Clicking the header control invoked the browser print workflow; the browser required dismissing the print surface afterward, which confirms the existing `window.print()` workflow is still attached. After reopening `/reporting`, the page rendered normally and the browser console showed no runtime output or errors.

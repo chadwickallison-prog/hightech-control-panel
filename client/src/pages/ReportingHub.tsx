@@ -171,22 +171,32 @@ export default function ReportingHub() {
             </div>
           </div>
 
-          <label className="grid gap-1.5" htmlFor="report-segment-select">
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Report System Selector</span>
-            <select
-              id="report-segment-select"
-              value={activeSegment.id}
-              onChange={(event) => navigate(`/reporting/${event.target.value}`)}
-              className="w-full border border-cyan-300/24 bg-slate-950/85 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
-              aria-label="Select reporting system"
+          <div className="grid gap-3">
+            <label className="grid gap-1.5" htmlFor="report-segment-select">
+              <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Report System Selector</span>
+              <select
+                id="report-segment-select"
+                value={activeSegment.id}
+                onChange={(event) => navigate(`/reporting/${event.target.value}`)}
+                className="w-full border border-cyan-300/24 bg-slate-950/85 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
+                aria-label="Select reporting system"
+              >
+                {reportingSegments.map((segment) => (
+                  <option key={segment.id} value={segment.id} className="bg-slate-950 text-cyan-50">
+                    {segment.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={handlePrintPdf}
+              className="flex items-center justify-center gap-3 border border-amber-200/55 bg-amber-300/18 px-4 py-4 font-mono text-xs font-semibold uppercase tracking-[0.24em] text-amber-50 shadow-[0_0_30px_rgba(251,191,36,0.16)] transition duration-300 hover:border-amber-100 hover:bg-amber-300/28 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80"
+              aria-label="Print this report or save it as PDF"
             >
-              {reportingSegments.map((segment) => (
-                <option key={segment.id} value={segment.id} className="bg-slate-950 text-cyan-50">
-                  {segment.label}
-                </option>
-              ))}
-            </select>
-          </label>
+              <Printer className="h-5 w-5" /> Print / Save PDF
+            </button>
+          </div>
         </header>
 
         <section className="grid gap-5 xl:grid-cols-[0.78fr_1.22fr]">
@@ -389,7 +399,7 @@ export default function ReportingHub() {
                 </label>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <button type="button" onClick={handleEmailReport} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-cyan-300/14 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-50 transition duration-300 hover:border-cyan-100 hover:bg-cyan-300/24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"><Mail className="h-4 w-4" /> Email</button>
-                  <button type="button" onClick={handlePrintPdf} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"><Printer className="h-4 w-4" /> PDF</button>
+                  <button type="button" onClick={handlePrintPdf} className="flex items-center justify-center gap-2 border border-amber-200/55 bg-amber-300/18 px-3 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-50 transition duration-300 hover:border-amber-100 hover:bg-amber-300/28 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80"><Printer className="h-4 w-4" /> Print / PDF</button>
                   <button type="button" onClick={handleXlsDownload} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"><FileSpreadsheet className="h-4 w-4" /> XLS</button>
                 </div>
               </div>
@@ -449,8 +459,8 @@ export default function ReportingHub() {
               ))}
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <button type="button" onClick={handlePrintPdf} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
-                <Printer className="h-4 w-4" /> Print / PDF
+              <button type="button" onClick={handlePrintPdf} className="flex items-center justify-center gap-2 border border-amber-200/55 bg-amber-300/18 px-5 py-4 font-mono text-xs font-semibold uppercase tracking-[0.24em] text-amber-50 shadow-[0_0_30px_rgba(251,191,36,0.12)] transition duration-300 hover:border-amber-100 hover:bg-amber-300/28 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80">
+                <Printer className="h-4 w-4" /> Print / Save PDF
               </button>
               <button type="button" onClick={handleXlsDownload} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
                 <FileSpreadsheet className="h-4 w-4" /> Download XLS
