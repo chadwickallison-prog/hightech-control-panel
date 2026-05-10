@@ -10,3 +10,10 @@
 - [x] Create the MLOps Monitor detail page with drift, registry state, rollback readiness, observability, retraining triggers, and incident response.
 - [x] Create the ROI Dashboard detail page with value pipeline, savings, revenue opportunities, adoption, pilot outcomes, and executive decisions.
 - [x] Validate responsive navigation, page readability, production build, route responses, and final checkpoint delivery pending checkpoint save.
+
+## Left-Rail Control Fix
+
+- [x] Replace the unlabeled pulse, gauge, and lightning icon-only buttons with labeled controls.
+- [x] Make each left-rail control perform a visible action: switch the mission focus panel, update the status summary, and expose the purpose of the selected mode.
+- [x] Ensure the rail controls remain keyboard-accessible with clear active and hover states.
+- [x] Validate the updated homepage with a production build and save a new checkpoint pending checkpoint save.

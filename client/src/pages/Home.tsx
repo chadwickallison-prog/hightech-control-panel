@@ -1,4 +1,5 @@
-// Design Philosophy: Swiss aerospace mission-control interface with graphite command surfaces, cyan telemetry accents, and executive-grade operational clarity.
+// Design Philosophy: Swiss aerospace mission-control interface with graphite command surfaces, cyan telemetry accents, labeled controls, and executive-grade operational clarity.
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Activity, ArrowUpRight, BrainCircuit, DatabaseZap, Gauge, Layers3, Radar, ShieldCheck, SlidersHorizontal, TrendingUp, Zap } from "lucide-react";
 import { controls } from "@/lib/controlData";
@@ -23,7 +24,58 @@ const telemetry = [
   ["Decision Latency", "18 ms"],
 ];
 
+const railModes = [
+  {
+    id: "pulse",
+    label: "System Pulse",
+    shortLabel: "Pulse",
+    icon: Activity,
+    state: "Live",
+    summary: "Monitors platform heartbeat, service uptime, signal confidence, and operational alerts across all six controls.",
+    focus: "Real-time reliability posture",
+    metrics: [
+      ["Heartbeat", "Stable"],
+      ["Alerts", "2 open"],
+      ["SLA", "99.98%"],
+      ["Next scan", "00:42"],
+    ],
+  },
+  {
+    id: "performance",
+    label: "Performance",
+    shortLabel: "Perf",
+    icon: Gauge,
+    state: "Optimized",
+    summary: "Surfaces throughput, latency, queue load, model cycle time, and the controls most likely to affect executive outcomes.",
+    focus: "Capacity and latency command view",
+    metrics: [
+      ["Throughput", "2.4M/hr"],
+      ["Latency", "18 ms"],
+      ["Backlog", "18.2K"],
+      ["Load", "76%"],
+    ],
+  },
+  {
+    id: "actions",
+    label: "Fast Actions",
+    shortLabel: "Actions",
+    icon: Zap,
+    state: "Primed",
+    summary: "Prioritizes approval gates, rollback readiness, retraining triggers, and ROI follow-ups that need operator attention.",
+    focus: "Action queue and intervention layer",
+    metrics: [
+      ["Approvals", "4"],
+      ["Rollbacks", "Ready"],
+      ["Triggers", "7"],
+      ["Owners", "Synced"],
+    ],
+  },
+];
+
 export default function Home() {
+  const [activeModeId, setActiveModeId] = useState(railModes[0].id);
+  const activeMode = useMemo(() => railModes.find((mode) => mode.id === activeModeId) ?? railModes[0], [activeModeId]);
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#070a0d] text-slate-100 selection:bg-cyan-300/30 selection:text-cyan-50">
       <div className="fixed inset-0 bg-cover bg-center opacity-45" style={{ backgroundImage: `url(${commandBridgeBg})` }} aria-hidden="true" />
@@ -57,17 +109,41 @@ export default function Home() {
           </section>
         </header>
 
-        <div className="grid flex-1 gap-5 lg:grid-cols-[86px_1fr_360px]">
-          <aside className="hidden flex-col items-center justify-between border border-white/10 bg-white/[0.035] py-5 backdrop-blur-xl lg:flex">
-            <div className="grid gap-4">
-              {[Activity, Gauge, Zap].map((Icon, index) => (
-                <button key={index} className="grid h-12 w-12 place-items-center border border-white/10 bg-black/30 text-slate-300 transition duration-300 hover:border-cyan-300/60 hover:bg-cyan-300/10 hover:text-cyan-100" aria-label={`System rail item ${index + 1}`}>
-                  <Icon className="h-5 w-5" />
-                </button>
-              ))}
+        <div className="grid flex-1 gap-5 lg:grid-cols-[168px_1fr_360px]">
+          <aside className="hidden border border-white/10 bg-white/[0.035] p-4 backdrop-blur-xl lg:block" aria-label="Mission focus controls">
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-slate-500">Focus Controls</p>
+            <div className="grid gap-3">
+              {railModes.map((mode) => {
+                const Icon = mode.icon;
+                const isActive = activeMode.id === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    onClick={() => setActiveModeId(mode.id)}
+                    aria-pressed={isActive}
+                    className={`group grid gap-2 border px-3 py-3 text-left transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 ${isActive ? "border-cyan-200 bg-cyan-300/15 text-cyan-50 shadow-[0_0_28px_rgba(34,211,238,0.24)]" : "border-white/10 bg-black/30 text-slate-300 hover:border-cyan-300/55 hover:bg-cyan-300/10 hover:text-cyan-100"}`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className={`grid h-10 w-10 shrink-0 place-items-center border ${isActive ? "border-cyan-200/70 bg-black/35" : "border-white/10 bg-black/25 group-hover:border-cyan-300/40"}`}>
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span>
+                        <span className="block font-display text-base font-semibold tracking-[-0.02em]">{mode.shortLabel}</span>
+                        <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">{mode.state}</span>
+                      </span>
+                    </span>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">{mode.label}</span>
+                  </button>
+                );
+              })}
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.32em] text-slate-500 [writing-mode:vertical-rl]">Secure Ops Layer</div>
-            <div className="h-12 w-1 bg-gradient-to-t from-cyan-300 via-white to-transparent" />
+            <div className="mt-5 border border-cyan-300/20 bg-cyan-300/8 p-3">
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-200">Selected Mode</p>
+              <p className="mt-2 font-display text-lg font-semibold tracking-[-0.03em] text-white">{activeMode.label}</p>
+              <p className="mt-2 text-xs leading-5 text-slate-400">{activeMode.focus}</p>
+            </div>
+            <div className="mt-6 font-mono text-[10px] uppercase tracking-[0.32em] text-slate-500 [writing-mode:vertical-rl]">Secure Ops Layer</div>
           </aside>
 
           <section className="grid gap-5 xl:grid-rows-[auto_1fr]">
@@ -79,9 +155,11 @@ export default function Home() {
                 </h2>
               </div>
               <div className="grid content-end gap-4">
-                <p className="max-w-xl text-sm leading-6 text-slate-300">
-                  A polished standalone command surface with a dedicated populated operating page behind every control item.
-                </p>
+                <div className="border border-cyan-300/20 bg-cyan-300/8 p-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-cyan-200">Active left-rail mode</p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.04em] text-white">{activeMode.label}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{activeMode.summary}</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {['Live telemetry', 'Governed controls', 'Executive ROI'].map((item) => (
                     <span key={item} className="border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-100">{item}</span>
@@ -147,22 +225,18 @@ export default function Home() {
 
             <section className="border border-white/10 bg-slate-950/70 p-5 backdrop-blur-2xl">
               <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-slate-500">Mission State</p>
-              <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.05em] text-white">Ready for pilot activation.</h3>
+              <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.05em] text-white">{activeMode.focus}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-300">{activeMode.summary}</p>
               <div className="mt-6 grid gap-3">
-                {[
-                  ["Governance", "Locked"],
-                  ["Automation", "Primed"],
-                  ["Executive View", "Synced"],
-                  ["Revenue Path", "Mapped"],
-                ].map(([label, value]) => (
+                {activeMode.metrics.map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between border border-white/10 bg-white/[0.035] px-4 py-3">
                     <span className="text-sm text-slate-400">{label}</span>
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-100">{value}</span>
                   </div>
                 ))}
               </div>
-              <Link href="/controls/roi-dashboard" className="mt-6 block w-full border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 text-center font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)]">
-                Activate Control Layer
+              <Link href={activeMode.id === "actions" ? "/controls/mlops-monitor" : activeMode.id === "performance" ? "/controls/data-intake" : "/controls/roi-dashboard"} className="mt-6 block w-full border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 text-center font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)]">
+                Open {activeMode.shortLabel} Detail
               </Link>
             </section>
           </aside>
