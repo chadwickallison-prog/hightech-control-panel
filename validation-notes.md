@@ -37,3 +37,12 @@ The Reporting Hub was updated so the Print/PDF workflow now appears as a high-co
 Production validation completed successfully with `pnpm build`. Vite and the server bundle both completed, and the only build message was the existing large-chunk advisory rather than a blocking error.
 
 Live browser validation at `/reporting` confirmed that the header-level `Print / Save PDF` button is visible above the fold, visually distinct from the cyan command controls, and exposed as an accessible button with the label `Print this report or save it as PDF`. Clicking the header control invoked the browser print workflow; the browser required dismissing the print surface afterward, which confirms the existing `window.print()` workflow is still attached. After reopening `/reporting`, the page rendered normally and the browser console showed no runtime output or errors.
+
+
+## Network Engineering Tools and Arrow Actions Validation
+
+The Network Operations dashboard was opened at `/teams/network-operations`. The recommended-action cards now render as active links rather than passive popup-only controls. Clicking the **Inspect route map** right-corner arrow opened `/tools/network/route-map`, which displays the dedicated **Network Engineering Toolset** page. The route-map tool includes route hop review, DNS/NSLookup, subnet/CIDR calculator, edge capacity planner, failover confidence checklist, and generated terminal command packets for approved network workstations. The page correctly explains that browser-safe tools run in the UI while ICMP ping, traceroute, MTR, and port checks are provided as workstation command packets.
+
+Production build passed after the network tools, routed action links, and Reporting Hub action-workbench updates. Browser validation confirmed that the Network Operations **Inspect route map** arrow opens the route-map tool, the route-map page renders the complete operational tool index and generated command packet, and browser console output showed no visible runtime errors.
+
+The Reporting Hub analysis actions were also changed from passive popup-style behavior to visible in-page workflow packets. Clicking **Executive Summary Builder** displayed the task-specific action workbench with ordered execution steps, source-evidence guidance, and output instructions; browser console validation again showed no visible runtime errors.

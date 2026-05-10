@@ -87,6 +87,12 @@ export default function ReportingHub() {
   const [emailRecipient, setEmailRecipient] = useState("");
   const [emailSubject, setEmailSubject] = useState("");
   const [emailNote, setEmailNote] = useState("Please review the attached report package and confirm any leadership actions required before the next decision gate.");
+  const [activeTask, setActiveTask] = useState({
+    title: "Reporting action workbench ready",
+    description: `Use any arrow-style reporting or analysis action to generate an execution packet for ${activeSegment.shortLabel}.`,
+    steps: ["Select an action arrow", "Review source evidence", "Generate the decision output", "Export or send through the report controls"],
+    output: "Awaiting action selection",
+  });
 
   const defaultEmailSubject = `${activeSegment.label} · Report Package`;
   const reportSummaryLines = useMemo(
@@ -122,6 +128,21 @@ export default function ReportingHub() {
   const handlePrintPdf = () => {
     toast("PDF-ready print view", { description: "Use the browser print dialog and choose Save as PDF to create the report package." });
     window.setTimeout(() => window.print(), 250);
+  };
+
+  const openReportingTask = (title: string, description: string, output: string) => {
+    setActiveTask({
+      title,
+      description,
+      output,
+      steps: [
+        `Load ${activeSegment.shortLabel} source metrics and connected controls.`,
+        "Assemble findings, owner evidence, and operational dependencies.",
+        `Generate the ${title.toLowerCase()} task packet for leadership review.`,
+        "Use Email, Print/PDF, or XLS controls to distribute the completed packet.",
+      ],
+    });
+    toast(title, { description: output });
   };
 
   const handleXlsDownload = () => {
@@ -407,6 +428,23 @@ export default function ReportingHub() {
           </section>
         </section>
 
+        <section id="reporting-action-workbench" className="grid gap-5 border border-amber-200/24 bg-amber-300/[0.065] p-5 backdrop-blur-2xl lg:grid-cols-[0.72fr_1.28fr]">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-amber-100">Action Workbench</p>
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.04em] text-white">{activeTask.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-300">{activeTask.description}</p>
+            <p className="mt-4 border border-amber-200/25 bg-black/35 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-amber-100">Output: {activeTask.output}</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {activeTask.steps.map((step, index) => (
+              <article key={step} className="border border-white/10 bg-black/35 p-4">
+                <span className="font-mono text-xs text-amber-100">0{index + 1}</span>
+                <p className="mt-3 text-sm leading-6 text-slate-300">{step}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr]">
           <article className="border border-white/10 bg-black/45 p-5 backdrop-blur-2xl">
             <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -421,7 +459,7 @@ export default function ReportingHub() {
                 <button
                   key={tool.title}
                   type="button"
-                  onClick={() => toast(tool.title, { description: `${tool.output} Route: ${tool.routeHint}.` })}
+                  onClick={() => openReportingTask(tool.title, tool.purpose, `${tool.output} Route: ${tool.routeHint}.`)}
                   className="grid gap-2 border border-white/10 bg-white/[0.035] p-4 text-left transition duration-300 hover:border-cyan-300/45 hover:bg-cyan-300/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"
                 >
                   <span className="flex items-center justify-between gap-3">

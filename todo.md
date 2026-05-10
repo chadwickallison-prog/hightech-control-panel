@@ -100,3 +100,13 @@
 - [x] Add a prominent, clearly labeled Print / PDF button near the top of the Reporting Hub and inside the report output console.
 - [x] Ensure the Print / PDF button triggers the existing browser print workflow.
 - [x] Validate the button visually in the live preview, run the production build, and save a checkpoint.
+
+
+## Network Engineering Arrow Actions and Tools Expansion
+
+- [x] Inspect current routes, page cards, and right-corner arrow actions across the application.
+- [x] Define a frontend-only network engineering tools area with route map, ping, DNS lookup, traceroute/path review, subnet/IP calculator, port check, failover validation, capacity planning, packet-loss review, BGP/ASN reference, firewall rule review, and architecture review utilities.
+- [x] Build the route-map tool page and broader network operations tools page using the existing high-tech control-panel visual system.
+- [x] Connect all right-corner arrow controls to the page or tool that matches the action shown in the card or popup.
+- [x] Validate navigation, page rendering, production build, and browser console health.
+- [x] Save a checkpoint and report the completed version to the user.

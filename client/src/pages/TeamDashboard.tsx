@@ -22,7 +22,6 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { toast } from "sonner";
 import {
   Area as RechartsArea,
   AreaChart as RechartsAreaChart,
@@ -34,6 +33,7 @@ import {
 } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { defaultTeamDashboard, getTeamDashboard, teamDashboards, type TeamActionDetail } from "@/lib/teamData";
+import { getActionToolRoute } from "@/lib/toolRoutes";
 
 const commandBridgeBg = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_command_bridge_bg-RrxnxN6ZQnDFzKKmAVEmsw.webp";
 const metalTexture = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_metal_texture-QHpmSP6GtFjG4ZpkUoKZe2.webp";
@@ -59,11 +59,12 @@ const signalToneMap = {
   blue: "border-blue-300/22 bg-blue-300/[0.075] text-blue-100",
 };
 
-function ActionButton({ action }: { action: TeamActionDetail }) {
+function ActionButton({ action, teamSlug }: { action: TeamActionDetail; teamSlug: string }) {
+  const route = getActionToolRoute(teamSlug, action.label);
+
   return (
-    <button
-      type="button"
-      onClick={() => toast(action.label, { description: `${action.detail} Owner: ${action.owner}. Impact: ${action.impact}.` })}
+    <Link
+      href={route.href}
       className="group grid gap-3 border border-cyan-300/20 bg-black/30 px-3 py-3 text-left transition duration-300 hover:border-cyan-100/70 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"
     >
       <span className="flex items-center justify-between gap-3 text-sm text-cyan-50">
@@ -76,7 +77,7 @@ function ActionButton({ action }: { action: TeamActionDetail }) {
         <span><span className="block text-slate-600">Impact</span><span className="text-cyan-100">{action.impact}</span></span>
         <span><span className="block text-slate-600">Status</span><span className="text-cyan-100">{action.status}</span></span>
       </span>
-    </button>
+    </Link>
   );
 }
 
@@ -294,7 +295,7 @@ export default function TeamDashboard() {
               <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan-200">Recommended Actions</p>
               <div className="mt-4 grid gap-3">
                 {dashboard.actionDetails.map((action) => (
-                  <ActionButton key={action.label} action={action} />
+                  <ActionButton key={action.label} action={action} teamSlug={dashboard.slug} />
                 ))}
                 <Link href="/reporting" className="group flex items-center justify-between gap-4 border border-cyan-300/35 bg-black/35 px-4 py-3 text-left transition duration-300 hover:border-cyan-100/70 hover:bg-cyan-300/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
                   <span>
