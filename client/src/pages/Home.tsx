@@ -224,22 +224,20 @@ export default function Home() {
           </aside>
 
           <section className="grid gap-5 xl:grid-rows-[auto_1fr]">
-            <div className="grid gap-5 border border-white/10 bg-black/45 p-5 backdrop-blur-2xl xl:grid-cols-[1.1fr_0.9fr]">
-              <div className="max-w-3xl self-end">
-                <p className="mb-5 font-mono text-xs uppercase tracking-[0.34em] text-cyan-200">Six executive controls</p>
-                <div className="grid max-w-[420px] grid-cols-3 gap-3" aria-label="Executive control signal bands">
-                  <span className="h-24 border border-cyan-300/18 bg-cyan-300/8 shadow-[0_0_34px_rgba(34,211,238,0.10)]" />
-                  <span className="h-24 border border-cyan-300/12 bg-white/[0.035] shadow-[0_0_26px_rgba(148,163,184,0.08)]" />
-                  <span className="h-24 border border-cyan-300/18 bg-cyan-300/8 shadow-[0_0_34px_rgba(34,211,238,0.10)]" />
-                </div>
+            <div className="grid min-h-[310px] gap-5 border border-white/10 bg-black/45 p-5 backdrop-blur-2xl xl:grid-cols-[0.82fr_1.18fr]">
+              <div className="relative flex min-h-[220px] flex-col justify-end overflow-hidden border border-cyan-300/12 bg-[radial-gradient(circle_at_18%_18%,rgba(34,211,238,0.14),transparent_34%),linear-gradient(135deg,rgba(8,47,73,0.34),rgba(2,6,23,0.12))] p-5 shadow-[inset_0_0_60px_rgba(8,145,178,0.08)]">
+                <div className="absolute left-5 top-5 h-10 w-10 border-l border-t border-cyan-200/35" />
+                <div className="absolute bottom-5 right-5 h-10 w-10 border-b border-r border-cyan-200/35" />
+                <p className="font-mono text-xs uppercase tracking-[0.34em] text-cyan-200">Six executive controls</p>
+                <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">Choose the operating lens first; the control cards, mission state, and detail actions respond as one command surface.</p>
               </div>
-              <div className="grid content-end gap-4">
-                <div className="border border-cyan-300/20 bg-cyan-300/8 p-4">
+              <div className="grid content-start gap-4">
+                <div className="border border-cyan-300/24 bg-cyan-300/10 p-6 shadow-[0_0_44px_rgba(34,211,238,0.10)]">
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-cyan-200">Active left-rail mode</p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.04em] text-white">{activeMode.label}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{activeMode.summary}</p>
+                  <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-white">{activeMode.label}</h3>
+                  <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">{activeMode.summary}</p>
                 </div>
-                <div className="flex flex-wrap gap-2" aria-label="Hero command shortcuts">
+                <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3" aria-label="Hero command shortcuts">
                   {heroActions.map((item) => {
                     const isSelected = activeMode.id === item.modeId;
                     return (
@@ -248,7 +246,7 @@ export default function Home() {
                         type="button"
                         onClick={() => setActiveModeId(item.modeId)}
                         aria-pressed={isSelected}
-                        className={`group border px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.2em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70 ${isSelected ? "border-cyan-100 bg-cyan-300/18 text-cyan-50 shadow-[0_0_26px_rgba(34,211,238,0.22)]" : "border-cyan-300/20 bg-cyan-300/10 text-cyan-100 hover:border-cyan-200/70 hover:bg-cyan-300/18"}`}
+                        className={`group border px-4 py-3 text-left font-mono text-[10px] uppercase tracking-[0.2em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70 ${isSelected ? "border-cyan-100 bg-cyan-300/18 text-cyan-50 shadow-[0_0_26px_rgba(34,211,238,0.22)]" : "border-cyan-300/20 bg-cyan-300/10 text-cyan-100 hover:border-cyan-200/70 hover:bg-cyan-300/18"}`}
                         title={item.helper}
                       >
                         <span className="block">{item.label}</span>

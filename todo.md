@@ -37,3 +37,10 @@
 - [x] Remove the hero headline text `High-tech operating panel for intelligent enterprise control.` from the homepage.
 - [x] Move the `Executive ROI` shortcut to the top of the hero shortcut list while preserving its functional behavior.
 - [x] Validate the updated homepage layout and production build, then save a new checkpoint.
+
+## Hero Section Layout Correction
+
+- [x] Remove the three empty decorative boxes from the hero area.
+- [x] Move the `Active Left-Rail Mode` panel upward into the cleared space.
+- [x] Rebalance shortcut placement so the section looks intentional and visually correct.
+- [x] Validate the corrected homepage layout and production build, then save a new checkpoint.
