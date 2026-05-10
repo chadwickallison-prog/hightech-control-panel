@@ -61,3 +61,14 @@
 - [x] Populate each team page with role-appropriate KPIs, operational priorities, risks, and recommended actions.
 - [x] Connect the dropdown selection to navigate to the corresponding team page.
 - [x] Validate dropdown navigation, team page content, responsive layout, and production build, then save a new checkpoint.
+
+## Team Dashboard Graph and Data Enrichment
+
+- [x] Review the current team data model, routed dashboard page, and homepage team controls.
+- [x] Define reusable graph/data structures for team dashboards, including trends, distributions, and operational signals.
+- [x] Populate Finance / Executive ROI first with supporting charts, financial metrics, and action-oriented data.
+- [x] Populate CTO / Technology Leadership with supporting charts, technical KPIs, and platform intelligence data.
+- [x] Populate Operations Command with supporting charts, throughput metrics, and operational risk data.
+- [x] Populate Sales, Customer Service, Data Center, Network Operations, Engineering, Data & AI, Product & Growth, and Security & Compliance with role-specific charts and supporting data.
+- [x] Ensure dropdown team options and dashboard buttons remain functional and lead to populated views.
+- [x] Validate the enriched dashboards in browser, run the production build, update validation notes, and save a checkpoint.
