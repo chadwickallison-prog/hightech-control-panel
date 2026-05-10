@@ -44,3 +44,11 @@
 - [x] Move the `Active Left-Rail Mode` panel upward into the cleared space.
 - [x] Rebalance shortcut placement so the section looks intentional and visually correct.
 - [x] Validate the corrected homepage layout and production build, then save a new checkpoint.
+
+## Professional Team View Dropdown
+
+- [x] Add a professionally labeled team-view dropdown under the Command Panel branding.
+- [x] Prioritize Finance, CTO, and Operations as the first three dropdown options.
+- [x] Include Sales, Customer Service, Data Center, Network, Engineering, Data & AI, Product & Growth, and Security & Compliance in the dropdown list.
+- [x] Style the dropdown to match the high-tech command-panel aesthetic without disrupting the header layout.
+- [x] Validate dropdown behavior, responsive layout, and production build, then save a new checkpoint.

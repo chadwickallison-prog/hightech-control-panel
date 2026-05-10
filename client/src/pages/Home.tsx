@@ -106,6 +106,20 @@ const heroActions = [
   },
 ];
 
+const teamViews = [
+  "Finance / Executive ROI",
+  "CTO / Technology Leadership",
+  "Operations Command",
+  "Sales",
+  "Customer Service",
+  "Data Center",
+  "Network Operations",
+  "Engineering",
+  "Data & AI / ML Operations",
+  "Product & Growth",
+  "Security & Compliance",
+];
+
 const brainLayers = [
   {
     id: "fusion",
@@ -148,6 +162,7 @@ const brainLayers = [
 export default function Home() {
   const [activeModeId, setActiveModeId] = useState(railModes[0].id);
   const [activeBrainLayerId, setActiveBrainLayerId] = useState(brainLayers[0].id);
+  const [selectedTeamView, setSelectedTeamView] = useState(teamViews[0]);
   const [brainExpanded, setBrainExpanded] = useState(false);
   const activeMode = useMemo(() => railModes.find((mode) => mode.id === activeModeId) ?? railModes[0], [activeModeId]);
   const activeBrainLayer = useMemo(() => brainLayers.find((layer) => layer.id === activeBrainLayerId) ?? brainLayers[0], [activeBrainLayerId]);
@@ -160,14 +175,32 @@ export default function Home() {
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_78%_16%,rgba(32,211,238,0.24),transparent_30%),linear-gradient(110deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.76)_48%,rgba(7,10,13,0.94)_100%)]" aria-hidden="true" />
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-5 py-5 sm:px-7 lg:px-9">
         <header className="mb-5 grid gap-4 border border-white/10 bg-black/35 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_310px]">
-          <section className="flex items-center gap-3">
-            <div className="grid h-12 w-12 place-items-center border border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_34px_rgba(34,211,238,0.18)]">
-              <SlidersHorizontal className="h-6 w-6 text-cyan-200" />
+          <section className="grid gap-3">
+            <div className="flex items-center gap-3">
+              <div className="grid h-12 w-12 place-items-center border border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_34px_rgba(34,211,238,0.18)]">
+                <SlidersHorizontal className="h-6 w-6 text-cyan-200" />
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.42em] text-cyan-200/80">Nexus Control</p>
+                <h1 className="font-display text-2xl font-semibold tracking-[-0.04em] text-white">Command Panel</h1>
+              </div>
             </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.42em] text-cyan-200/80">Nexus Control</p>
-              <h1 className="font-display text-2xl font-semibold tracking-[-0.04em] text-white">Command Panel</h1>
-            </div>
+            <label className="grid gap-1.5" htmlFor="team-view-select">
+              <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Operational Team View</span>
+              <select
+                id="team-view-select"
+                value={selectedTeamView}
+                onChange={(event) => setSelectedTeamView(event.target.value)}
+                className="w-full border border-cyan-300/24 bg-slate-950/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
+                aria-label="Select operational team view"
+              >
+                {teamViews.map((team) => (
+                  <option key={team} value={team} className="bg-slate-950 text-cyan-50">
+                    {team}
+                  </option>
+                ))}
+              </select>
+            </label>
           </section>
           <section className="hidden items-center justify-center lg:flex">
             <div className="flex items-center gap-4 text-xs uppercase tracking-[0.26em] text-slate-300">
