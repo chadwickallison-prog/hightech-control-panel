@@ -25,3 +25,9 @@
 - [x] Add layered depth effects, animated orbital elements, signal streams, dimensional panels, and rich telemetry states while preserving the Swiss aerospace mission-control style.
 - [x] Ensure the AI Core module remains responsive, readable, keyboard-accessible, and performant.
 - [x] Validate the updated AI Core experience in preview and with a production build, then save a new checkpoint.
+
+## Hero Status Chip Interaction Fix
+
+- [x] Convert the `Live Telemetry`, `Governed Controls`, and `Executive ROI` hero chips from static labels into functional controls.
+- [x] Make each chip visibly update the homepage context, including the active left-rail mode, summary panel, and selected styling.
+- [x] Validate the chip interactions in browser preview and with a production build, then save a new checkpoint.

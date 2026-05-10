@@ -88,6 +88,24 @@ const railModes = [
   },
 ];
 
+const heroActions = [
+  {
+    label: "Live telemetry",
+    modeId: "pulse",
+    helper: "Show system pulse",
+  },
+  {
+    label: "Governed controls",
+    modeId: "actions",
+    helper: "Show action governance",
+  },
+  {
+    label: "Executive ROI",
+    modeId: "performance",
+    helper: "Show performance impact",
+  },
+];
+
 const brainLayers = [
   {
     id: "fusion",
@@ -219,10 +237,23 @@ export default function Home() {
                   <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.04em] text-white">{activeMode.label}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-300">{activeMode.summary}</p>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Live telemetry", "Governed controls", "Executive ROI"].map((item) => (
-                    <span key={item} className="border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-100">{item}</span>
-                  ))}
+                <div className="flex flex-wrap gap-2" aria-label="Hero command shortcuts">
+                  {heroActions.map((item) => {
+                    const isSelected = activeMode.id === item.modeId;
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => setActiveModeId(item.modeId)}
+                        aria-pressed={isSelected}
+                        className={`group border px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.2em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70 ${isSelected ? "border-cyan-100 bg-cyan-300/18 text-cyan-50 shadow-[0_0_26px_rgba(34,211,238,0.22)]" : "border-cyan-300/20 bg-cyan-300/10 text-cyan-100 hover:border-cyan-200/70 hover:bg-cyan-300/18"}`}
+                        title={item.helper}
+                      >
+                        <span className="block">{item.label}</span>
+                        <span className={`mt-1 block text-[8px] tracking-[0.14em] ${isSelected ? "text-cyan-100" : "text-slate-500 group-hover:text-cyan-200/80"}`}>{item.helper}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
