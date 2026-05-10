@@ -1,4 +1,5 @@
 // Design Philosophy: Swiss aerospace mission-control reporting workspace with graphite panels, cyan telemetry charts, print-ready executive analysis, and command-grade decision support.
+import { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import {
   ArrowLeft,
@@ -7,11 +8,14 @@ import {
   BrainCircuit,
   ClipboardCheck,
   Download,
+  FileSpreadsheet,
   FileText,
   Gauge,
   Layers3,
+  Mail,
   Printer,
   Radar,
+  Send,
   TableProperties,
   TrendingUp,
 } from "lucide-react";
@@ -80,6 +84,71 @@ export default function ReportingHub() {
   const activeSegment = getReportSegment(params.segment);
   const segmentTeams = getTeamsForSegment(activeSegment);
   const segmentControls = getControlsForSegment(activeSegment);
+  const [emailRecipient, setEmailRecipient] = useState("");
+  const [emailSubject, setEmailSubject] = useState("");
+  const [emailNote, setEmailNote] = useState("Please review the attached report package and confirm any leadership actions required before the next decision gate.");
+
+  const defaultEmailSubject = `${activeSegment.label} · Report Package`;
+  const reportSummaryLines = useMemo(
+    () => [
+      `${activeSegment.label}`,
+      `Owner: ${activeSegment.owner}`,
+      `Cadence: ${activeSegment.cadence}`,
+      `Decision Question: ${activeSegment.decisionQuestion}`,
+      `Primary Teams: ${segmentTeams.map((team) => team.label).join(", ")}`,
+      `Connected Controls: ${segmentControls.map((control) => control.label).join(", ")}`,
+      "",
+      "Key Metrics:",
+      ...activeSegment.kpis.map((kpi) => `- ${kpi.label}: ${kpi.value} (${kpi.delta})`),
+      "",
+      "Recommended Moves:",
+      ...activeSegment.analysisBlocks.map((block) => `- ${block.title}: ${block.recommendedMove}`),
+    ],
+    [activeSegment, segmentControls, segmentTeams],
+  );
+
+  const handleEmailReport = () => {
+    if (!emailRecipient.trim()) {
+      toast("Recipient required", { description: "Enter at least one email address before queueing the report email." });
+      return;
+    }
+
+    const subject = emailSubject.trim() || defaultEmailSubject;
+    const body = [emailNote.trim(), "", ...reportSummaryLines].join("\n");
+    window.location.href = `mailto:${encodeURIComponent(emailRecipient.trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    toast("Email report prepared", { description: "Your email client is opening with the report summary populated." });
+  };
+
+  const handlePrintPdf = () => {
+    toast("PDF-ready print view", { description: "Use the browser print dialog and choose Save as PDF to create the report package." });
+    window.setTimeout(() => window.print(), 250);
+  };
+
+  const handleXlsDownload = () => {
+    const sections = [
+      ["Section", "Item", "Value", "Detail"],
+      ...activeSegment.kpis.map((kpi) => ["KPI", kpi.label, kpi.value, `${kpi.delta} — ${kpi.interpretation}`]),
+      ...activeSegment.mix.map((point) => ["Coverage Mix", point.name, `${point.value}%`, activeSegment.label]),
+      ...activeSegment.analysisBlocks.map((block) => ["Analysis", block.title, block.finding, block.recommendedMove]),
+      ...activeSegment.reportOutputs.map((output) => ["Report Output", output.title, output.format, `${output.audience} — ${output.contents}`]),
+      ...segmentTeams.map((team) => ["Source Team", team.label, team.commandSignal, team.mission]),
+      ...segmentControls.map((control) => ["Source Control", control.label, control.value, control.description]),
+    ];
+
+    const escapeCell = (value: string | number) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const tableRows = sections.map((row) => `<tr>${row.map((cell) => `<td>${escapeCell(cell)}</td>`).join("")}</tr>`).join("");
+    const workbook = `<html><head><meta charset="UTF-8" /></head><body><table>${tableRows}</table></body></html>`;
+    const blob = new Blob([workbook], { type: "application/vnd.ms-excel;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `${activeSegment.id}-report-package.xls`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+    toast("XLS report downloaded", { description: `${activeSegment.shortLabel} data package exported as an Excel-compatible file.` });
+  };
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#070a0d] text-slate-100 selection:bg-cyan-300/30 selection:text-cyan-50">
@@ -298,11 +367,31 @@ export default function ReportingHub() {
             </article>
 
             <article className="border border-cyan-300/22 bg-cyan-300/[0.075] p-5 backdrop-blur-xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan-200">Report Actions</p>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan-200">Reports Button</p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.04em] text-white">Email, PDF, and XLS outputs</h3>
+                </div>
+                <FileSpreadsheet className="h-6 w-6 text-cyan-200" />
+              </div>
               <div className="mt-4 grid gap-3">
-                <ReportActionButton label="Generate Executive Summary" description="Create a board-ready decision memo from the current segment findings." />
-                <ReportActionButton label="Prepare Print View" description="Open a print-friendly reporting package for leadership review." />
-                <ReportActionButton label="Queue Follow-Up Analysis" description="Add unresolved risks, owners, and recommended moves to the next review cycle." />
+                <label className="grid gap-1.5">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-200/80">Email Recipients</span>
+                  <input value={emailRecipient} onChange={(event) => setEmailRecipient(event.target.value)} placeholder="leadership@company.com" className="border border-cyan-300/20 bg-black/45 px-3 py-3 text-sm text-cyan-50 outline-none placeholder:text-slate-600 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/25" />
+                </label>
+                <label className="grid gap-1.5">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-200/80">Subject</span>
+                  <input value={emailSubject} onChange={(event) => setEmailSubject(event.target.value)} placeholder={defaultEmailSubject} className="border border-cyan-300/20 bg-black/45 px-3 py-3 text-sm text-cyan-50 outline-none placeholder:text-slate-600 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/25" />
+                </label>
+                <label className="grid gap-1.5">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-200/80">Summary Preview</span>
+                  <textarea value={emailNote} onChange={(event) => setEmailNote(event.target.value)} rows={4} className="resize-none border border-cyan-300/20 bg-black/45 px-3 py-3 text-sm leading-6 text-cyan-50 outline-none focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/25" />
+                </label>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <button type="button" onClick={handleEmailReport} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-cyan-300/14 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-50 transition duration-300 hover:border-cyan-100 hover:bg-cyan-300/24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"><Mail className="h-4 w-4" /> Email</button>
+                  <button type="button" onClick={handlePrintPdf} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"><Printer className="h-4 w-4" /> PDF</button>
+                  <button type="button" onClick={handleXlsDownload} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"><FileSpreadsheet className="h-4 w-4" /> XLS</button>
+                </div>
               </div>
             </article>
           </section>
@@ -360,11 +449,11 @@ export default function ReportingHub() {
               ))}
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <button type="button" onClick={() => window.print()} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
-                <Printer className="h-4 w-4" /> Print Report
+              <button type="button" onClick={handlePrintPdf} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
+                <Printer className="h-4 w-4" /> Print / PDF
               </button>
-              <button type="button" onClick={() => toast("Export package queued", { description: "The export-ready reporting sections are prepared for PDF, CSV, and executive memo workflows." })} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
-                <ClipboardCheck className="h-4 w-4" /> Queue Export
+              <button type="button" onClick={handleXlsDownload} className="flex items-center justify-center gap-2 border border-cyan-300/35 bg-black/35 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
+                <FileSpreadsheet className="h-4 w-4" /> Download XLS
               </button>
             </div>
           </article>

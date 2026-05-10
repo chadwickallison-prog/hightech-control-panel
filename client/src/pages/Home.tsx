@@ -278,9 +278,9 @@ export default function Home() {
                       </button>
                     );
                   })}
-                  <Link href="/reporting" className="group border border-cyan-300/35 bg-cyan-300/14 px-4 py-3 text-left font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-50 transition duration-300 hover:border-cyan-100 hover:bg-cyan-300/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
-                    <span className="flex items-center justify-between gap-2">Reporting <ArrowUpRight className="h-4 w-4" /></span>
-                    <span className="mt-1 block text-[8px] tracking-[0.14em] text-cyan-200/80">Reports + analysis</span>
+                  <Link href="/reporting" className="group border border-cyan-300/45 bg-cyan-300/18 px-4 py-3 text-left font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-50 transition duration-300 hover:border-cyan-100 hover:bg-cyan-300/26 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
+                    <span className="flex items-center justify-between gap-2">Reports <ArrowUpRight className="h-4 w-4" /></span>
+                    <span className="mt-1 block text-[8px] tracking-[0.14em] text-cyan-200/80">Email · PDF · XLS</span>
                   </Link>
                 </div>
               </div>

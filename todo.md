@@ -83,3 +83,13 @@
 - [x] Connect reporting tools from the homepage controls, team dashboards, and relevant command buttons.
 - [x] Validate reporting routes, chart rendering, responsive layout, and production build.
 - [x] Save a checkpoint after the reporting and analysis expansion is complete.
+
+## Reports Button and Output Workflows
+
+- [x] Review current reporting hub actions, homepage shortcuts, and team dashboard reporting links.
+- [x] Add a dedicated Reports button in the command-panel interface that clearly routes to reporting outputs.
+- [x] Add Email Report workflow UI with recipient, subject, summary preview, and queued-send confirmation behavior.
+- [x] Add Print/PDF workflow controls that trigger browser print and present PDF-ready report package context.
+- [x] Add XLS export workflow that downloads a spreadsheet-compatible CSV/XLS-style report file from current report data.
+- [x] Validate report buttons, export behavior, route navigation, and production build.
+- [ ] Save a checkpoint after the report-output workflow expansion is complete.
