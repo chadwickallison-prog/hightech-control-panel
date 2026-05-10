@@ -52,3 +52,12 @@
 - [x] Include Sales, Customer Service, Data Center, Network, Engineering, Data & AI, Product & Growth, and Security & Compliance in the dropdown list.
 - [x] Style the dropdown to match the high-tech command-panel aesthetic without disrupting the header layout.
 - [x] Validate dropdown behavior, responsive layout, and production build, then save a new checkpoint.
+
+## Executive Controls and Team Dashboard Pages
+
+- [x] Remove the word `Six` from the hero label so it reads `Executive Controls` only.
+- [x] Make `Executive Controls` larger, all caps, and visually stronger in the hero panel.
+- [x] Create a dedicated routed dashboard page for every Operational Team View dropdown item.
+- [x] Populate each team page with role-appropriate KPIs, operational priorities, risks, and recommended actions.
+- [x] Connect the dropdown selection to navigate to the corresponding team page.
+- [x] Validate dropdown navigation, team page content, responsive layout, and production build, then save a new checkpoint.

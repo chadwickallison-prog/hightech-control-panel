@@ -1,6 +1,6 @@
 // Design Philosophy: Swiss aerospace mission-control interface with graphite command surfaces, cyan telemetry accents, labeled controls, and executive-grade operational clarity.
 import { useMemo, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   Activity,
   ArrowUpRight,
@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { controls } from "@/lib/controlData";
+import { teamDashboards } from "@/lib/teamData";
 
 const commandBridgeBg = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_command_bridge_bg-RrxnxN6ZQnDFzKKmAVEmsw.webp";
 const holoCore = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_holo_core-NqzLWmUm8FVz9zbNDXSyum.webp";
@@ -106,20 +107,6 @@ const heroActions = [
   },
 ];
 
-const teamViews = [
-  "Finance / Executive ROI",
-  "CTO / Technology Leadership",
-  "Operations Command",
-  "Sales",
-  "Customer Service",
-  "Data Center",
-  "Network Operations",
-  "Engineering",
-  "Data & AI / ML Operations",
-  "Product & Growth",
-  "Security & Compliance",
-];
-
 const brainLayers = [
   {
     id: "fusion",
@@ -162,7 +149,8 @@ const brainLayers = [
 export default function Home() {
   const [activeModeId, setActiveModeId] = useState(railModes[0].id);
   const [activeBrainLayerId, setActiveBrainLayerId] = useState(brainLayers[0].id);
-  const [selectedTeamView, setSelectedTeamView] = useState(teamViews[0]);
+  const [selectedTeamSlug, setSelectedTeamSlug] = useState(teamDashboards[0].slug);
+  const [, navigate] = useLocation();
   const [brainExpanded, setBrainExpanded] = useState(false);
   const activeMode = useMemo(() => railModes.find((mode) => mode.id === activeModeId) ?? railModes[0], [activeModeId]);
   const activeBrainLayer = useMemo(() => brainLayers.find((layer) => layer.id === activeBrainLayerId) ?? brainLayers[0], [activeBrainLayerId]);
@@ -189,14 +177,17 @@ export default function Home() {
               <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Operational Team View</span>
               <select
                 id="team-view-select"
-                value={selectedTeamView}
-                onChange={(event) => setSelectedTeamView(event.target.value)}
+                value={selectedTeamSlug}
+                onChange={(event) => {
+                  setSelectedTeamSlug(event.target.value);
+                  navigate(`/teams/${event.target.value}`);
+                }}
                 className="w-full border border-cyan-300/24 bg-slate-950/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
                 aria-label="Select operational team view"
               >
-                {teamViews.map((team) => (
-                  <option key={team} value={team} className="bg-slate-950 text-cyan-50">
-                    {team}
+                {teamDashboards.map((team) => (
+                  <option key={team.slug} value={team.slug} className="bg-slate-950 text-cyan-50">
+                    {team.label}
                   </option>
                 ))}
               </select>
@@ -261,7 +252,7 @@ export default function Home() {
               <div className="relative flex min-h-[220px] flex-col justify-end overflow-hidden border border-cyan-300/12 bg-[radial-gradient(circle_at_18%_18%,rgba(34,211,238,0.14),transparent_34%),linear-gradient(135deg,rgba(8,47,73,0.34),rgba(2,6,23,0.12))] p-5 shadow-[inset_0_0_60px_rgba(8,145,178,0.08)]">
                 <div className="absolute left-5 top-5 h-10 w-10 border-l border-t border-cyan-200/35" />
                 <div className="absolute bottom-5 right-5 h-10 w-10 border-b border-r border-cyan-200/35" />
-                <p className="font-mono text-xs uppercase tracking-[0.34em] text-cyan-200">Six executive controls</p>
+                <p className="font-display text-3xl font-semibold uppercase tracking-[0.12em] text-cyan-100 sm:text-4xl">EXECUTIVE CONTROLS</p>
                 <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">Choose the operating lens first; the control cards, mission state, and detail actions respond as one command surface.</p>
               </div>
               <div className="grid content-start gap-4">
