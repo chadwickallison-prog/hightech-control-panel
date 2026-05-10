@@ -31,3 +31,9 @@
 - [x] Convert the `Live Telemetry`, `Governed Controls`, and `Executive ROI` hero chips from static labels into functional controls.
 - [x] Make each chip visibly update the homepage context, including the active left-rail mode, summary panel, and selected styling.
 - [x] Validate the chip interactions in browser preview and with a production build, then save a new checkpoint.
+
+## Hero Headline and ROI Shortcut Layout Update
+
+- [x] Remove the hero headline text `High-tech operating panel for intelligent enterprise control.` from the homepage.
+- [x] Move the `Executive ROI` shortcut to the top of the hero shortcut list while preserving its functional behavior.
+- [x] Validate the updated homepage layout and production build, then save a new checkpoint.

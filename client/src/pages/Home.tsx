@@ -90,6 +90,11 @@ const railModes = [
 
 const heroActions = [
   {
+    label: "Executive ROI",
+    modeId: "performance",
+    helper: "Show performance impact",
+  },
+  {
     label: "Live telemetry",
     modeId: "pulse",
     helper: "Show system pulse",
@@ -98,11 +103,6 @@ const heroActions = [
     label: "Governed controls",
     modeId: "actions",
     helper: "Show action governance",
-  },
-  {
-    label: "Executive ROI",
-    modeId: "performance",
-    helper: "Show performance impact",
   },
 ];
 
@@ -225,11 +225,13 @@ export default function Home() {
 
           <section className="grid gap-5 xl:grid-rows-[auto_1fr]">
             <div className="grid gap-5 border border-white/10 bg-black/45 p-5 backdrop-blur-2xl xl:grid-cols-[1.1fr_0.9fr]">
-              <div className="max-w-3xl">
-                <p className="mb-3 font-mono text-xs uppercase tracking-[0.34em] text-cyan-200">Six executive controls</p>
-                <h2 className="font-display text-4xl font-semibold leading-[0.95] tracking-[-0.06em] text-white sm:text-6xl">
-                  High-tech operating panel for intelligent enterprise control.
-                </h2>
+              <div className="max-w-3xl self-end">
+                <p className="mb-5 font-mono text-xs uppercase tracking-[0.34em] text-cyan-200">Six executive controls</p>
+                <div className="grid max-w-[420px] grid-cols-3 gap-3" aria-label="Executive control signal bands">
+                  <span className="h-24 border border-cyan-300/18 bg-cyan-300/8 shadow-[0_0_34px_rgba(34,211,238,0.10)]" />
+                  <span className="h-24 border border-cyan-300/12 bg-white/[0.035] shadow-[0_0_26px_rgba(148,163,184,0.08)]" />
+                  <span className="h-24 border border-cyan-300/18 bg-cyan-300/8 shadow-[0_0_34px_rgba(34,211,238,0.10)]" />
+                </div>
               </div>
               <div className="grid content-end gap-4">
                 <div className="border border-cyan-300/20 bg-cyan-300/8 p-4">
