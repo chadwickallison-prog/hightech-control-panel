@@ -1,72 +1,20 @@
 // Design Philosophy: Swiss aerospace mission-control interface with graphite command surfaces, cyan telemetry accents, and executive-grade operational clarity.
+import { Link } from "wouter";
 import { Activity, ArrowUpRight, BrainCircuit, DatabaseZap, Gauge, Layers3, Radar, ShieldCheck, SlidersHorizontal, TrendingUp, Zap } from "lucide-react";
+import { controls } from "@/lib/controlData";
 
 const commandBridgeBg = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_command_bridge_bg-RrxnxN6ZQnDFzKKmAVEmsw.webp";
 const holoCore = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_holo_core-NqzLWmUm8FVz9zbNDXSyum.webp";
 const metalTexture = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_metal_texture-QHpmSP6GtFjG4ZpkUoKZe2.webp";
 
-const controls = [
-  {
-    id: "01",
-    label: "Data Intake",
-    status: "Online",
-    value: "2.4M",
-    unit: "events/hr",
-    icon: DatabaseZap,
-    description: "Streams, batch imports, API feeds, and enterprise source connectors.",
-    signal: 92,
-  },
-  {
-    id: "02",
-    label: "Quality Gates",
-    status: "Guarded",
-    value: "99.1%",
-    unit: "pass rate",
-    icon: ShieldCheck,
-    description: "Schema validation, anomaly quarantine, lineage, and policy checks.",
-    signal: 88,
-  },
-  {
-    id: "03",
-    label: "Feature Factory",
-    status: "Building",
-    value: "184",
-    unit: "features",
-    icon: Layers3,
-    description: "Canonical signals for scoring, recommendations, pilots, and dashboards.",
-    signal: 76,
-  },
-  {
-    id: "04",
-    label: "Model Training",
-    status: "Active",
-    value: "14",
-    unit: "runs",
-    icon: BrainCircuit,
-    description: "Repeatable training, validation, explainability, and calibration cycles.",
-    signal: 81,
-  },
-  {
-    id: "05",
-    label: "MLOps Monitor",
-    status: "Stable",
-    value: "0.03",
-    unit: "drift",
-    icon: Radar,
-    description: "Registry, promotion gates, rollback readiness, drift, and retraining triggers.",
-    signal: 94,
-  },
-  {
-    id: "06",
-    label: "ROI Dashboard",
-    status: "Priority",
-    value: "$8.7M",
-    unit: "pipeline",
-    icon: TrendingUp,
-    description: "Executive impact view across savings, pilots, adoption, and revenue motion.",
-    signal: 86,
-  },
-];
+const iconMap = {
+  DatabaseZap,
+  ShieldCheck,
+  Layers3,
+  BrainCircuit,
+  Radar,
+  TrendingUp,
+};
 
 const telemetry = [
   ["Uptime", "99.98%"],
@@ -78,16 +26,8 @@ const telemetry = [
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#070a0d] text-slate-100 selection:bg-cyan-300/30 selection:text-cyan-50">
-      <div
-        className="fixed inset-0 bg-cover bg-center opacity-45"
-        style={{ backgroundImage: `url(${commandBridgeBg})` }}
-        aria-hidden="true"
-      />
-      <div
-        className="fixed inset-0 opacity-[0.18] mix-blend-screen"
-        style={{ backgroundImage: `url(${metalTexture})`, backgroundSize: "cover", backgroundPosition: "center" }}
-        aria-hidden="true"
-      />
+      <div className="fixed inset-0 bg-cover bg-center opacity-45" style={{ backgroundImage: `url(${commandBridgeBg})` }} aria-hidden="true" />
+      <div className="fixed inset-0 opacity-[0.18] mix-blend-screen" style={{ backgroundImage: `url(${metalTexture})`, backgroundSize: "cover", backgroundPosition: "center" }} aria-hidden="true" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_78%_16%,rgba(32,211,238,0.24),transparent_30%),linear-gradient(110deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.76)_48%,rgba(7,10,13,0.94)_100%)]" aria-hidden="true" />
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-5 py-5 sm:px-7 lg:px-9">
         <header className="mb-5 grid gap-4 border border-white/10 bg-black/35 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_310px]">
@@ -140,7 +80,7 @@ export default function Home() {
               </div>
               <div className="grid content-end gap-4">
                 <p className="max-w-xl text-sm leading-6 text-slate-300">
-                  A polished standalone command surface that makes six core operating functions feel precise, fast, and boardroom-ready.
+                  A polished standalone command surface with a dedicated populated operating page behind every control item.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {['Live telemetry', 'Governed controls', 'Executive ROI'].map((item) => (
@@ -152,9 +92,9 @@ export default function Home() {
 
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {controls.map((item) => {
-                const Icon = item.icon;
+                const Icon = iconMap[item.icon];
                 return (
-                  <article key={item.id} className="group relative overflow-hidden border border-white/10 bg-slate-950/72 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-slate-900/86">
+                  <Link key={item.id} href={`/controls/${item.slug}`} className="group relative overflow-hidden border border-white/10 bg-slate-950/72 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-slate-900/86 focus-visible:border-cyan-300/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/35">
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent opacity-70" />
                     <div className="mb-5 flex items-start justify-between gap-4">
                       <div className="grid h-12 w-12 place-items-center border border-cyan-300/30 bg-cyan-300/10 text-cyan-100 transition duration-300 group-hover:bg-cyan-300/18">
@@ -180,7 +120,10 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                  </article>
+                    <div className="mt-4 flex items-center justify-between border border-cyan-300/20 bg-cyan-300/8 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-100">
+                      Open Detail Page <ArrowUpRight className="h-4 w-4" />
+                    </div>
+                  </Link>
                 );
               })}
             </div>
@@ -218,9 +161,9 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <button className="mt-6 w-full border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)]">
+              <Link href="/controls/roi-dashboard" className="mt-6 block w-full border border-cyan-300/35 bg-cyan-300/12 px-5 py-4 text-center font-mono text-xs uppercase tracking-[0.24em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.18)]">
                 Activate Control Layer
-              </button>
+              </Link>
             </section>
           </aside>
         </div>
