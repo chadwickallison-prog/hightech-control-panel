@@ -17,3 +17,11 @@
 - [x] Make each left-rail control perform a visible action: switch the mission focus panel, update the status summary, and expose the purpose of the selected mode.
 - [x] Ensure the rail controls remain keyboard-accessible with clear active and hover states.
 - [x] Validate the updated homepage with a production build and save a new checkpoint pending checkpoint save.
+
+## AI Core Operational Brain Upgrade
+
+- [x] Replace the static AI Core image treatment with a multi-dimensional interactive visual system that feels like an advanced command module.
+- [x] Make the AI Core arrow/action work visibly, opening or switching to a functional intelligence layer instead of behaving like decoration.
+- [x] Add layered depth effects, animated orbital elements, signal streams, dimensional panels, and rich telemetry states while preserving the Swiss aerospace mission-control style.
+- [x] Ensure the AI Core module remains responsive, readable, keyboard-accessible, and performant.
+- [x] Validate the updated AI Core experience in preview and with a production build, then save a new checkpoint.

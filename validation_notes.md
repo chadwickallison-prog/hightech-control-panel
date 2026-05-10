@@ -1,0 +1,11 @@
+# Validation Notes
+
+The production build completed successfully after the AI Core rewrite. Browser preview at the running development URL showed the homepage rendering correctly with the dark graphite/cyan Swiss aerospace command aesthetic. The AI Core module is visible in the right column as a multi-dimensional command graphic with layered perspective planes, animated orbital rings, signal nodes, a central holographic core, three labeled intelligence layer tabs, and a labeled active intelligence panel.
+
+The AI Core arrow button performs a real action: clicking it toggles the metrics/detail panel and changes the button state from open to collapse. The expanded state shows active layer metrics and the `Open AI Core Detail` link. The three layer tabs are visible and labeled: Signal Fusion, Decision Matrix, and Autonomy Queue.
+
+The left-rail controls remain labeled and visible: Pulse, Perf, and Actions. The six executive control cards remain visible and linked.
+
+Additional browser interaction testing confirmed that the `Decision Matrix` tab updates the active intelligence content to explainable decision routing with Confidence, Latency, and Policies metrics. The `Autonomy Queue` tab updates the panel to human-governed automation queue content with Auto, Review, and Ready metrics. These tests confirm the AI Core tabs are functional rather than decorative.
+
+The `Open AI Core Detail` link was tested from the expanded AI Core panel and successfully navigated to `/controls/model-training`, loading the routed Model Training detail page. The browser console remained empty during the validation pass, indicating no visible runtime errors during the tested interactions.

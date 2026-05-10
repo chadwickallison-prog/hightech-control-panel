@@ -1,7 +1,23 @@
 // Design Philosophy: Swiss aerospace mission-control interface with graphite command surfaces, cyan telemetry accents, labeled controls, and executive-grade operational clarity.
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { Activity, ArrowUpRight, BrainCircuit, DatabaseZap, Gauge, Layers3, Radar, ShieldCheck, SlidersHorizontal, TrendingUp, Zap } from "lucide-react";
+import {
+  Activity,
+  ArrowUpRight,
+  BrainCircuit,
+  Cpu,
+  DatabaseZap,
+  Gauge,
+  GitBranch,
+  Layers3,
+  Network,
+  Radar,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 import { controls } from "@/lib/controlData";
 
 const commandBridgeBg = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_command_bridge_bg-RrxnxN6ZQnDFzKKmAVEmsw.webp";
@@ -72,9 +88,52 @@ const railModes = [
   },
 ];
 
+const brainLayers = [
+  {
+    id: "fusion",
+    label: "Signal Fusion",
+    icon: Network,
+    headline: "Cross-domain signal fusion",
+    copy: "Combines intake, quality, features, model state, drift, and value signals into one active intelligence graph.",
+    metrics: [
+      ["Nodes", "1.8K"],
+      ["Edges", "9.4K"],
+      ["Sync", "Live"],
+    ],
+  },
+  {
+    id: "reasoning",
+    label: "Decision Matrix",
+    icon: BrainCircuit,
+    headline: "Explainable decision routing",
+    copy: "Ranks anomalies, approvals, retraining candidates, and ROI interventions by operational impact and confidence.",
+    metrics: [
+      ["Confidence", "94%"],
+      ["Latency", "18 ms"],
+      ["Policies", "32"],
+    ],
+  },
+  {
+    id: "automation",
+    label: "Autonomy Queue",
+    icon: GitBranch,
+    headline: "Human-governed automation queue",
+    copy: "Separates safe auto-remediation from approvals requiring human command review, rollback readiness, or executive decisioning.",
+    metrics: [
+      ["Auto", "17"],
+      ["Review", "4"],
+      ["Ready", "99%"],
+    ],
+  },
+];
+
 export default function Home() {
   const [activeModeId, setActiveModeId] = useState(railModes[0].id);
+  const [activeBrainLayerId, setActiveBrainLayerId] = useState(brainLayers[0].id);
+  const [brainExpanded, setBrainExpanded] = useState(false);
   const activeMode = useMemo(() => railModes.find((mode) => mode.id === activeModeId) ?? railModes[0], [activeModeId]);
+  const activeBrainLayer = useMemo(() => brainLayers.find((layer) => layer.id === activeBrainLayerId) ?? brainLayers[0], [activeBrainLayerId]);
+  const ActiveBrainIcon = activeBrainLayer.icon;
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#070a0d] text-slate-100 selection:bg-cyan-300/30 selection:text-cyan-50">
@@ -109,7 +168,7 @@ export default function Home() {
           </section>
         </header>
 
-        <div className="grid flex-1 gap-5 lg:grid-cols-[168px_1fr_360px]">
+        <div className="grid flex-1 gap-5 lg:grid-cols-[168px_1fr_392px]">
           <aside className="hidden border border-white/10 bg-white/[0.035] p-4 backdrop-blur-xl lg:block" aria-label="Mission focus controls">
             <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-slate-500">Focus Controls</p>
             <div className="grid gap-3">
@@ -161,7 +220,7 @@ export default function Home() {
                   <p className="mt-2 text-sm leading-6 text-slate-300">{activeMode.summary}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {['Live telemetry', 'Governed controls', 'Executive ROI'].map((item) => (
+                  {["Live telemetry", "Governed controls", "Executive ROI"].map((item) => (
                     <span key={item} className="border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-100">{item}</span>
                   ))}
                 </div>
@@ -208,19 +267,98 @@ export default function Home() {
           </section>
 
           <aside className="grid gap-5 lg:grid-rows-[auto_1fr]">
-            <section className="border border-cyan-300/20 bg-black/48 p-5 backdrop-blur-2xl">
-              <div className="flex items-center justify-between gap-3">
+            <section className={`relative overflow-hidden border border-cyan-300/25 bg-black/55 p-5 shadow-[0_30px_120px_rgba(0,255,255,0.08)] backdrop-blur-2xl transition-all duration-500 ${brainExpanded ? "ring-1 ring-cyan-200/40" : ""}`} aria-label="Interactive AI Core Operational Brain">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,211,238,0.22),transparent_32%),linear-gradient(145deg,rgba(8,47,73,0.48),transparent_45%)]" aria-hidden="true" />
+              <div className="absolute -right-20 top-10 h-48 w-48 rounded-full bg-cyan-300/10 blur-3xl" aria-hidden="true" />
+              <div className="relative flex items-start justify-between gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-cyan-200/80">AI Core</p>
                   <h3 className="font-display text-2xl font-semibold tracking-[-0.04em] text-white">Operational Brain</h3>
                 </div>
-                <ArrowUpRight className="h-5 w-5 text-cyan-200" />
+                <button
+                  type="button"
+                  onClick={() => setBrainExpanded((value) => !value)}
+                  aria-expanded={brainExpanded}
+                  className="group grid h-11 w-11 place-items-center border border-cyan-300/35 bg-cyan-300/10 text-cyan-100 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-100 hover:bg-cyan-300/20 hover:shadow-[0_0_32px_rgba(34,211,238,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70"
+                  title={brainExpanded ? "Collapse AI intelligence layer" : "Open AI intelligence layer"}
+                >
+                  <ArrowUpRight className={`h-5 w-5 transition duration-300 ${brainExpanded ? "rotate-45" : "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"}`} />
+                </button>
               </div>
-              <div className="relative mx-auto my-4 grid h-56 w-56 place-items-center">
-                <div className="absolute inset-4 rounded-full border border-cyan-300/20 animate-[spin_18s_linear_infinite]" />
-                <img src={holoCore} alt="Abstract holographic intelligence core" className="h-52 w-52 object-contain drop-shadow-[0_0_34px_rgba(34,211,238,0.32)]" />
+
+              <div className="relative mx-auto my-5 h-72 max-w-[340px] [perspective:1100px]" role="img" aria-label="Layered multi-dimensional AI intelligence core with animated signal orbits">
+                <div className="absolute inset-0 [transform:rotateX(62deg)_rotateZ(-18deg)] [transform-style:preserve-3d]">
+                  <div className="absolute inset-8 border border-cyan-300/25 bg-cyan-300/[0.025] shadow-[0_0_40px_rgba(34,211,238,0.16)]" />
+                  <div className="absolute inset-14 border border-blue-300/20 bg-blue-400/[0.025] [transform:translateZ(42px)]" />
+                  <div className="absolute inset-20 border border-white/20 bg-white/[0.025] [transform:translateZ(84px)]" />
+                </div>
+                <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-200/20 animate-[spin_26s_linear_infinite]" />
+                <div className="absolute left-1/2 top-1/2 h-48 w-64 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-cyan-300/35 animate-[spin_18s_linear_infinite]" />
+                <div className="absolute left-1/2 top-1/2 h-64 w-44 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-blue-200/25 animate-[spin_22s_linear_infinite_reverse]" />
+                <div className="absolute inset-x-4 top-1/2 h-px bg-gradient-to-r from-transparent via-cyan-200 to-transparent opacity-80 shadow-[0_0_24px_rgba(103,232,249,0.8)]" />
+                <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-cyan-200/30 bg-black/55 shadow-[0_0_70px_rgba(34,211,238,0.28)]">
+                  <img src={holoCore} alt="Holographic intelligence core" className="h-full w-full scale-125 object-cover opacity-90 mix-blend-screen" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.36)_0%,rgba(34,211,238,0.12)_28%,transparent_62%)]" />
+                </div>
+                {["left-4 top-12", "right-4 top-16", "left-7 bottom-10", "right-10 bottom-8"].map((position, index) => (
+                  <div key={position} className={`absolute ${position} h-3 w-3 border border-cyan-100/70 bg-cyan-200 shadow-[0_0_18px_rgba(103,232,249,0.75)]`}>
+                    <span className="absolute -inset-2 border border-cyan-300/20" />
+                    <span className="absolute left-5 top-1 h-px w-10 bg-gradient-to-r from-cyan-200/70 to-transparent" style={{ transform: `rotate(${index % 2 === 0 ? 18 : -24}deg)` }} />
+                  </div>
+                ))}
+                <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-2 border border-cyan-300/25 bg-black/70 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-100 backdrop-blur-xl">
+                  <Sparkles className="h-3.5 w-3.5" /> Dimensional Intelligence Active
+                </div>
               </div>
-              <p className="text-sm leading-6 text-slate-300">Unified command logic routes signals between data, models, governance, and ROI outcomes.</p>
+
+              <div className="relative grid grid-cols-3 gap-2" role="tablist" aria-label="AI Core intelligence layers">
+                {brainLayers.map((layer) => {
+                  const LayerIcon = layer.icon;
+                  const selected = activeBrainLayer.id === layer.id;
+                  return (
+                    <button
+                      key={layer.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => {
+                        setActiveBrainLayerId(layer.id);
+                        setBrainExpanded(true);
+                      }}
+                      className={`grid gap-1 border px-2 py-2 text-left transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60 ${selected ? "border-cyan-200/70 bg-cyan-300/15 text-cyan-50" : "border-white/10 bg-white/[0.035] text-slate-400 hover:border-cyan-300/40 hover:text-cyan-100"}`}
+                    >
+                      <LayerIcon className="h-4 w-4" />
+                      <span className="font-mono text-[8px] uppercase tracking-[0.14em]">{layer.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative mt-4 border border-cyan-300/20 bg-slate-950/70 p-4">
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 place-items-center border border-cyan-300/30 bg-cyan-300/10 text-cyan-100">
+                    <ActiveBrainIcon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-200">Active intelligence layer</p>
+                    <h4 className="mt-1 font-display text-xl font-semibold tracking-[-0.04em] text-white">{activeBrainLayer.headline}</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-300">{activeBrainLayer.copy}</p>
+                  </div>
+                </div>
+                <div className={`grid overflow-hidden transition-all duration-500 ${brainExpanded ? "mt-4 max-h-48 opacity-100" : "max-h-0 opacity-0"}`}>
+                  <div className="grid grid-cols-3 gap-2">
+                    {activeBrainLayer.metrics.map(([label, value]) => (
+                      <div key={label} className="border border-white/10 bg-white/[0.04] p-2">
+                        <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-slate-500">{label}</p>
+                        <p className="mt-1 font-mono text-sm font-semibold text-cyan-100">{value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <Link href="/controls/model-training" className="mt-3 flex items-center justify-between border border-cyan-300/35 bg-cyan-300/12 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-50 transition duration-300 hover:bg-cyan-300/20">
+                    Open AI Core Detail <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
             </section>
 
             <section className="border border-white/10 bg-slate-950/70 p-5 backdrop-blur-2xl">
