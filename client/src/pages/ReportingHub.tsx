@@ -29,7 +29,6 @@ import {
   XAxis as RechartsXAxis,
   YAxis as RechartsYAxis,
 } from "recharts";
-import { ReportingToolsPanel } from "@/components/ReportingToolsPanel";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import {
   analysisTools,
@@ -158,7 +157,7 @@ export default function ReportingHub() {
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_76%_12%,rgba(32,211,238,0.23),transparent_30%),linear-gradient(115deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.80)_48%,rgba(7,10,13,0.98)_100%)]" aria-hidden="true" />
 
       <div className="relative mx-auto grid min-h-screen w-full max-w-[1540px] gap-5 px-5 py-5 sm:px-7 lg:px-9">
-        <header className="grid gap-4 border border-white/10 bg-black/42 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[1fr_610px]">
+        <header className="grid gap-4 border border-white/10 bg-black/42 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[1fr_390px]">
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/" className="group grid h-12 w-12 place-items-center border border-cyan-300/35 bg-cyan-300/10 text-cyan-100 transition duration-300 hover:-translate-x-0.5 hover:border-cyan-100 hover:bg-cyan-300/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70" aria-label="Return to command panel">
               <ArrowLeft className="h-5 w-5" />
@@ -172,8 +171,8 @@ export default function ReportingHub() {
             </div>
           </div>
 
-          <div className="grid gap-3 xl:grid-cols-[250px_1fr]">
-            <label className="grid gap-1.5 self-start" htmlFor="report-segment-select">
+          <div className="grid gap-3">
+            <label className="grid gap-1.5" htmlFor="report-segment-select">
               <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Report System Selector</span>
               <select
                 id="report-segment-select"
@@ -189,7 +188,14 @@ export default function ReportingHub() {
                 ))}
               </select>
             </label>
-            <ReportingToolsPanel activeSegmentId={activeSegment.id} pageLabel={activeSegment.label} compact />
+            <button
+              type="button"
+              onClick={handlePrintPdf}
+              className="flex items-center justify-center gap-3 border border-amber-200/55 bg-amber-300/18 px-4 py-4 font-mono text-xs font-semibold uppercase tracking-[0.24em] text-amber-50 shadow-[0_0_30px_rgba(251,191,36,0.16)] transition duration-300 hover:border-amber-100 hover:bg-amber-300/28 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80"
+              aria-label="Print this report or save it as PDF"
+            >
+              <Printer className="h-5 w-5" /> Print / Save PDF
+            </button>
           </div>
         </header>
 
