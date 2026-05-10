@@ -8,6 +8,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import ControlDetail from "./pages/ControlDetail";
 import Home from "./pages/Home";
 import TeamDashboard from "./pages/TeamDashboard";
+import ReportingHub from "./pages/ReportingHub";
 
 function Router() {
   return (
@@ -15,6 +16,8 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/controls/:slug"} component={ControlDetail} />
       <Route path={"/teams/:slug"} component={TeamDashboard} />
+      <Route path={"/reporting"} component={ReportingHub} />
+      <Route path={"/reporting/:segment"} component={ReportingHub} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

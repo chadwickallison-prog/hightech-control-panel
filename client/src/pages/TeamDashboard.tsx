@@ -296,6 +296,13 @@ export default function TeamDashboard() {
                 {dashboard.actionDetails.map((action) => (
                   <ActionButton key={action.label} action={action} />
                 ))}
+                <Link href="/reporting" className="group flex items-center justify-between gap-4 border border-cyan-300/35 bg-black/35 px-4 py-3 text-left transition duration-300 hover:border-cyan-100/70 hover:bg-cyan-300/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
+                  <span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-cyan-200">Open Reporting System</span>
+                    <span className="mt-1 block text-xs leading-5 text-slate-400">Compare this team against executive reports, risk analytics, and export-ready summaries.</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-cyan-200 transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
               </div>
             </section>
           </div>

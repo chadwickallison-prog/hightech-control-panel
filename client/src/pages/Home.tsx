@@ -261,7 +261,7 @@ export default function Home() {
                   <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-0.04em] text-white">{activeMode.label}</h3>
                   <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">{activeMode.summary}</p>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3" aria-label="Hero command shortcuts">
+                <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4" aria-label="Hero command shortcuts">
                   {heroActions.map((item) => {
                     const isSelected = activeMode.id === item.modeId;
                     return (
@@ -278,6 +278,10 @@ export default function Home() {
                       </button>
                     );
                   })}
+                  <Link href="/reporting" className="group border border-cyan-300/35 bg-cyan-300/14 px-4 py-3 text-left font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-50 transition duration-300 hover:border-cyan-100 hover:bg-cyan-300/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70">
+                    <span className="flex items-center justify-between gap-2">Reporting <ArrowUpRight className="h-4 w-4" /></span>
+                    <span className="mt-1 block text-[8px] tracking-[0.14em] text-cyan-200/80">Reports + analysis</span>
+                  </Link>
                 </div>
               </div>
             </div>
