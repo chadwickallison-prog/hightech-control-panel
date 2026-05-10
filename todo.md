@@ -100,3 +100,11 @@
 - [x] Add a prominent, clearly labeled Print / PDF button near the top of the Reporting Hub and inside the report output console.
 - [x] Ensure the Print / PDF button triggers the existing browser print workflow.
 - [x] Validate the button visually in the live preview, run the production build, and save a checkpoint.
+
+## Create Reporting Tools Top-Control Expansion
+
+- [x] Inspect homepage, team dashboard, and reporting hub header layouts to identify the top pull-down selector locations.
+- [x] Add a visible `Create Reporting Tools` control next to the top selector on every relevant page.
+- [x] Show the reports available for the current page, including Email, Print/PDF, XLS, and analysis/report-builder options where applicable.
+- [x] Ensure the controls route or trigger the correct existing reporting workflows without adding backend dependencies.
+- [x] Validate the updated pages in the live preview, run the production build, update validation notes, and save a checkpoint.

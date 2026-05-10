@@ -37,3 +37,8 @@ The Reporting Hub was updated so the Print/PDF workflow now appears as a high-co
 Production validation completed successfully with `pnpm build`. Vite and the server bundle both completed, and the only build message was the existing large-chunk advisory rather than a blocking error.
 
 Live browser validation at `/reporting` confirmed that the header-level `Print / Save PDF` button is visible above the fold, visually distinct from the cyan command controls, and exposed as an accessible button with the label `Print this report or save it as PDF`. Clicking the header control invoked the browser print workflow; the browser required dismissing the print surface afterward, which confirms the existing `window.print()` workflow is still attached. After reopening `/reporting`, the page rendered normally and the browser console showed no runtime output or errors.
+
+
+## Create Reporting Tools Top-Selector Validation
+
+The production build completed successfully after adding the shared Create Reporting Tools panel. Browser validation confirmed the panel appears beside the homepage Operational Team View selector, beside the Team Dashboard Command Lens Selector, and in the Control Detail header area with page-related report packages. Each visible report package exposes Open, Email, Print/PDF, and XLS options. The browser console showed no runtime output or visible client-side errors after loading the updated pages.

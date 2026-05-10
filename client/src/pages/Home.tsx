@@ -18,6 +18,7 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
+import { ReportingToolsPanel } from "@/components/ReportingToolsPanel";
 import { controls } from "@/lib/controlData";
 import { teamDashboards } from "@/lib/teamData";
 
@@ -162,7 +163,7 @@ export default function Home() {
       <div className="fixed inset-0 opacity-[0.18] mix-blend-screen" style={{ backgroundImage: `url(${metalTexture})`, backgroundSize: "cover", backgroundPosition: "center" }} aria-hidden="true" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_78%_16%,rgba(32,211,238,0.24),transparent_30%),linear-gradient(110deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.76)_48%,rgba(7,10,13,0.94)_100%)]" aria-hidden="true" />
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-5 py-5 sm:px-7 lg:px-9">
-        <header className="mb-5 grid gap-4 border border-white/10 bg-black/35 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_310px]">
+        <header className="mb-5 grid gap-4 border border-white/10 bg-black/35 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[430px_1fr_310px]">
           <section className="grid gap-3">
             <div className="flex items-center gap-3">
               <div className="grid h-12 w-12 place-items-center border border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_34px_rgba(34,211,238,0.18)]">
@@ -173,25 +174,28 @@ export default function Home() {
                 <h1 className="font-display text-2xl font-semibold tracking-[-0.04em] text-white">Command Panel</h1>
               </div>
             </div>
-            <label className="grid gap-1.5" htmlFor="team-view-select">
-              <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Operational Team View</span>
-              <select
-                id="team-view-select"
-                value={selectedTeamSlug}
-                onChange={(event) => {
-                  setSelectedTeamSlug(event.target.value);
-                  navigate(`/teams/${event.target.value}`);
-                }}
-                className="w-full border border-cyan-300/24 bg-slate-950/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
-                aria-label="Select operational team view"
-              >
-                {teamDashboards.map((team) => (
-                  <option key={team.slug} value={team.slug} className="bg-slate-950 text-cyan-50">
-                    {team.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className="grid gap-3 xl:grid-cols-[1fr_1.25fr]">
+              <label className="grid gap-1.5 self-start" htmlFor="team-view-select">
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Operational Team View</span>
+                <select
+                  id="team-view-select"
+                  value={selectedTeamSlug}
+                  onChange={(event) => {
+                    setSelectedTeamSlug(event.target.value);
+                    navigate(`/teams/${event.target.value}`);
+                  }}
+                  className="w-full border border-cyan-300/24 bg-slate-950/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
+                  aria-label="Select operational team view"
+                >
+                  {teamDashboards.map((team) => (
+                    <option key={team.slug} value={team.slug} className="bg-slate-950 text-cyan-50">
+                      {team.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <ReportingToolsPanel teamSlug={selectedTeamSlug} pageLabel="the selected team view" compact />
+            </div>
           </section>
           <section className="hidden items-center justify-center lg:flex">
             <div className="flex items-center gap-4 text-xs uppercase tracking-[0.26em] text-slate-300">

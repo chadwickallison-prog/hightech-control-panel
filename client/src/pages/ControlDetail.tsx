@@ -1,7 +1,8 @@
 // Design Philosophy: Swiss aerospace mission-control detail pages with graphite command surfaces, cyan telemetry accents, and executive-grade operational clarity.
 import { Link, useParams } from "wouter";
 import { Activity, ArrowLeft, BrainCircuit, DatabaseZap, Gauge, Layers3, Radar, ShieldAlert, ShieldCheck, SlidersHorizontal, TrendingUp, Zap } from "lucide-react";
-import { controls, getControlBySlug, type ControlRecord } from "@/lib/controlData";
+import { ReportingToolsPanel } from "@/components/ReportingToolsPanel";
+import { controls, getControlBySlug, type ControlRecord, type ControlSlug } from "@/lib/controlData";
 
 const commandBridgeBg = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_command_bridge_bg-RrxnxN6ZQnDFzKKmAVEmsw.webp";
 const metalTexture = "https://d2xsxph8kpxj0f.cloudfront.net/99123767/4oEPCeDJ6r3wHwvGLnaks8/control_panel_metal_texture-QHpmSP6GtFjG4ZpkUoKZe2.webp";
@@ -22,15 +23,15 @@ const toneMap = {
   blue: "border-blue-300/25 bg-blue-300/10 text-blue-100",
 };
 
-function Shell({ children, activeSlug }: { children: React.ReactNode; activeSlug?: string }) {
+function Shell({ children, activeSlug }: { children: React.ReactNode; activeSlug?: ControlSlug }) {
   return (
     <main className="min-h-screen overflow-hidden bg-[#070a0d] text-slate-100 selection:bg-cyan-300/30 selection:text-cyan-50">
       <div className="fixed inset-0 bg-cover bg-center opacity-35" style={{ backgroundImage: `url(${commandBridgeBg})` }} aria-hidden="true" />
       <div className="fixed inset-0 opacity-[0.15] mix-blend-screen" style={{ backgroundImage: `url(${metalTexture})`, backgroundSize: "cover", backgroundPosition: "center" }} aria-hidden="true" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(32,211,238,0.22),transparent_30%),linear-gradient(115deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.76)_48%,rgba(7,10,13,0.96)_100%)]" aria-hidden="true" />
       <div className="relative mx-auto min-h-screen w-full max-w-[1540px] px-5 py-5 sm:px-7 lg:px-9">
-        <header className="mb-5 grid gap-4 border border-white/10 bg-black/40 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_360px]">
-          <Link href="/" className="flex items-center gap-3 transition duration-300 hover:text-cyan-100">
+        <header className="mb-5 grid gap-4 border border-white/10 bg-black/40 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_560px]">
+          <Link href="/" className="flex items-center gap-3 self-start transition duration-300 hover:text-cyan-100">
             <div className="grid h-12 w-12 place-items-center border border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_34px_rgba(34,211,238,0.18)]">
               <SlidersHorizontal className="h-6 w-6 text-cyan-200" />
             </div>
@@ -39,20 +40,23 @@ function Shell({ children, activeSlug }: { children: React.ReactNode; activeSlug
               <h1 className="font-display text-2xl font-semibold tracking-[-0.04em] text-white">Command Panel</h1>
             </div>
           </Link>
-          <section className="hidden items-center justify-center lg:flex">
+          <section className="hidden items-center justify-center self-start lg:flex">
             <div className="flex items-center gap-4 text-xs uppercase tracking-[0.26em] text-slate-300">
               <span className="h-px w-20 bg-gradient-to-r from-transparent to-cyan-300/70" />
               Detail Operations Console
               <span className="h-px w-20 bg-gradient-to-l from-transparent to-cyan-300/70" />
             </div>
           </section>
-          <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Control pages">
-            {controls.map((control) => (
-              <Link key={control.slug} href={`/controls/${control.slug}`} className={`border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition duration-300 ${activeSlug === control.slug ? "border-cyan-300/50 bg-cyan-300/14 text-cyan-100" : "border-white/10 bg-white/[0.035] text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100"}`}>
-                {control.id} {control.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="grid gap-3 xl:grid-cols-[250px_1fr]">
+            <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Control pages">
+              {controls.map((control) => (
+                <Link key={control.slug} href={`/controls/${control.slug}`} className={`border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition duration-300 ${activeSlug === control.slug ? "border-cyan-300/50 bg-cyan-300/14 text-cyan-100" : "border-white/10 bg-white/[0.035] text-slate-400 hover:border-cyan-300/35 hover:text-cyan-100"}`}>
+                  {control.id} {control.label}
+                </Link>
+              ))}
+            </nav>
+            {activeSlug && <ReportingToolsPanel controlSlug={activeSlug} pageLabel="this executive control" compact />}
+          </div>
         </header>
         {children}
       </div>

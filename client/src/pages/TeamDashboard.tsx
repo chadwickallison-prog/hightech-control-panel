@@ -32,6 +32,7 @@ import {
   XAxis as RechartsXAxis,
   YAxis as RechartsYAxis,
 } from "recharts";
+import { ReportingToolsPanel } from "@/components/ReportingToolsPanel";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { defaultTeamDashboard, getTeamDashboard, teamDashboards, type TeamActionDetail } from "@/lib/teamData";
 
@@ -99,7 +100,7 @@ export default function TeamDashboard() {
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_78%_16%,rgba(32,211,238,0.22),transparent_30%),linear-gradient(115deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.78)_48%,rgba(7,10,13,0.96)_100%)]" aria-hidden="true" />
 
       <div className="relative mx-auto grid min-h-screen w-full max-w-[1500px] gap-5 px-5 py-5 sm:px-7 lg:px-9">
-        <header className="grid gap-4 border border-white/10 bg-black/40 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[1fr_360px]">
+        <header className="grid gap-4 border border-white/10 bg-black/40 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[1fr_560px]">
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/" className="group grid h-12 w-12 place-items-center border border-cyan-300/35 bg-cyan-300/10 text-cyan-100 transition duration-300 hover:-translate-x-0.5 hover:border-cyan-100 hover:bg-cyan-300/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70" aria-label="Return to command panel">
               <ArrowLeft className="h-5 w-5" />
@@ -113,23 +114,26 @@ export default function TeamDashboard() {
             </div>
           </div>
 
-          <label className="relative grid gap-1.5" htmlFor="team-dashboard-select">
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Command Lens Selector</span>
-            <select
-              id="team-dashboard-select"
-              value={dashboard.slug}
-              onChange={(event) => navigate(`/teams/${event.target.value}`)}
-              className="w-full appearance-none border border-cyan-300/24 bg-slate-950/85 px-3 py-3 pr-10 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
-              aria-label="Change operational team dashboard"
-            >
-              {teamDashboards.map((team) => (
-                <option key={team.slug} value={team.slug} className="bg-slate-950 text-cyan-50">
-                  {team.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute bottom-3.5 right-3 h-4 w-4 text-cyan-200" />
-          </label>
+          <div className="grid gap-3 xl:grid-cols-[230px_1fr]">
+            <label className="relative grid gap-1.5 self-start" htmlFor="team-dashboard-select">
+              <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Command Lens Selector</span>
+              <select
+                id="team-dashboard-select"
+                value={dashboard.slug}
+                onChange={(event) => navigate(`/teams/${event.target.value}`)}
+                className="w-full appearance-none border border-cyan-300/24 bg-slate-950/85 px-3 py-3 pr-10 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
+                aria-label="Change operational team dashboard"
+              >
+                {teamDashboards.map((team) => (
+                  <option key={team.slug} value={team.slug} className="bg-slate-950 text-cyan-50">
+                    {team.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute bottom-3.5 right-3 h-4 w-4 text-cyan-200" />
+            </label>
+            <ReportingToolsPanel teamSlug={dashboard.slug} pageLabel={dashboard.label} compact />
+          </div>
         </header>
 
         <section className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
