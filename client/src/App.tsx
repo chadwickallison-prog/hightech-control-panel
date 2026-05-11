@@ -11,6 +11,9 @@ import Home from "./pages/Home";
 import TeamDashboard from "./pages/TeamDashboard";
 import NetworkTools from "./pages/NetworkTools";
 import ReportingHub from "./pages/ReportingHub";
+import USNetworkMap from "./pages/USNetworkMap";
+import StateDetail from "./pages/StateDetail";
+import CityDetail from "./pages/CityDetail";
 
 function Router() {
   return (
@@ -20,6 +23,9 @@ function Router() {
       <Route path={"/teams/:slug"} component={TeamDashboard} />
       <Route path={"/tools/network"} component={NetworkTools} />
       <Route path={"/tools/network/:toolId"} component={NetworkTools} />
+      <Route path={"/map"} component={USNetworkMap} />
+      <Route path={"/map/:stateCode"} component={StateDetail} />
+      <Route path={"/map/:stateCode/:citySlug"} component={CityDetail} />
       <Route path={"/tools/action/:teamSlug/:actionSlug"} component={ActionWorkbench} />
       <Route path={"/reporting"} component={ReportingHub} />
       <Route path={"/reporting/:segment"} component={ReportingHub} />

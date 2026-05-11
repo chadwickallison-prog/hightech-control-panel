@@ -14,6 +14,7 @@ import {
   Gauge,
   Globe2,
   Layers3,
+  MapPinned,
   Network,
   RadioTower,
   Route,
@@ -167,6 +168,10 @@ export default function NetworkTools() {
         <section className="grid gap-5 xl:grid-cols-[330px_1fr]">
           <aside className="grid content-start gap-3 border border-white/10 bg-slate-950/74 p-4 backdrop-blur-2xl">
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan-200">Engineer Operations</p>
+            <Link href="/map" className="group grid gap-2 border border-amber-200/70 bg-amber-300 px-3 py-3 text-left text-slate-950 transition duration-300 hover:border-amber-50 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-100">
+              <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em]"><span className="flex items-center gap-2"><MapPinned className="h-4 w-4" /> U.S. Network Map</span><ChevronRight className="h-4 w-4" /></span>
+              <span className="text-xs leading-5 text-slate-800">Open state health cartography, then drill down from state to city to data-center devices.</span>
+            </Link>
             {networkToolCatalog.map((tool) => {
               const Icon = toolIcons[tool.id] ?? Cpu;
               const selected = tool.id === activeTool.id;

@@ -110,3 +110,14 @@
 - [x] Connect all right-corner arrow controls to the page or tool that matches the action shown in the card or popup.
 - [x] Validate navigation, page rendering, production build, and browser console health.
 - [x] Save a checkpoint and report the completed version to the user.
+
+
+## Interactive U.S. Network Health Map
+
+- [x] Inspect the current Network Tools and route-map pages to identify where the U.S. map should be placed.
+- [x] Create a frontend-only network geography model with states, cities, data centers, device health counts, and red/yellow/black status levels.
+- [x] Add an interactive U.S. state map separated by visible state boundary lines and colored by device health.
+- [x] Make each state open a full state page that shows city health and data-center rollups.
+- [x] Make each city open a full city/data-center page that lists devices, status, alerts, and operational actions.
+- [x] Validate the state-to-city-to-device drill-down flow, production build, and browser console health.
+- [ ] Save a checkpoint and report the completed version to the user.
