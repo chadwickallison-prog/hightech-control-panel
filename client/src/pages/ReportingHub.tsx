@@ -178,7 +178,7 @@ export default function ReportingHub() {
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_76%_12%,rgba(32,211,238,0.23),transparent_30%),linear-gradient(115deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.80)_48%,rgba(7,10,13,0.98)_100%)]" aria-hidden="true" />
 
       <div className="relative mx-auto grid min-h-screen w-full max-w-[1540px] gap-5 px-5 py-5 sm:px-7 lg:px-9">
-        <header className="grid gap-4 border border-white/10 bg-black/42 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[1fr_390px]">
+        <header className="grid gap-4 border border-white/10 bg-black/42 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[1fr_minmax(390px,0.72fr)]">
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/" className="group grid h-12 w-12 place-items-center border border-cyan-300/35 bg-cyan-300/10 text-cyan-100 transition duration-300 hover:-translate-x-0.5 hover:border-cyan-100 hover:bg-cyan-300/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/70" aria-label="Return to command panel">
               <ArrowLeft className="h-5 w-5" />
@@ -192,32 +192,7 @@ export default function ReportingHub() {
             </div>
           </div>
 
-          <div className="grid gap-3">
-            <label className="grid gap-1.5" htmlFor="report-segment-select">
-              <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Report System Selector</span>
-              <select
-                id="report-segment-select"
-                value={activeSegment.id}
-                onChange={(event) => navigate(`/reporting/${event.target.value}`)}
-                className="w-full border border-cyan-300/24 bg-slate-950/85 px-3 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
-                aria-label="Select reporting system"
-              >
-                {reportingSegments.map((segment) => (
-                  <option key={segment.id} value={segment.id} className="bg-slate-950 text-cyan-50">
-                    {segment.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              onClick={handlePrintPdf}
-              className="flex items-center justify-center gap-3 border border-amber-200/55 bg-amber-300/18 px-4 py-4 font-mono text-xs font-semibold uppercase tracking-[0.24em] text-amber-50 shadow-[0_0_30px_rgba(251,191,36,0.16)] transition duration-300 hover:border-amber-100 hover:bg-amber-300/28 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/80"
-              aria-label="Print this report or save it as PDF"
-            >
-              <Printer className="h-5 w-5" /> Print / Save PDF
-            </button>
-          </div>
+          <div className="hidden min-h-[210px] border border-cyan-300/10 bg-cyan-300/[0.035] lg:block" aria-hidden="true" />
         </header>
 
         <section className="grid gap-5 xl:grid-cols-[0.78fr_1.22fr]">
