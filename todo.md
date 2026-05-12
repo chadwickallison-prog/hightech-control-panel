@@ -143,4 +143,4 @@
 - [x] Make the top-right status squares smaller so they leave room for the report control inside the panel.
 - [x] Move the Report Actions dropdown underneath the status squares and keep it within the panel boundaries.
 - [x] Validate the updated layout on the homepage and representative routed pages, then run the production build.
-- [ ] Save a checkpoint and report the corrected version to the user.
+- [x] Save a checkpoint and report the corrected version to the user.
