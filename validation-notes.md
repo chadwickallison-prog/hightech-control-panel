@@ -66,3 +66,15 @@ Validation completed:
 - Browser console showed no runtime errors after representative page validation.
 
 Notes: Reporting Hub still retains its in-page report workflow controls lower in the content area, including email, print/PDF, XLS, and export-ready buttons. Those are page-specific content controls, while the new global dropdown is the consistent cross-page access point requested.
+
+## Report Actions Layout Correction — May 12, 2026
+
+The compact global **Report Actions** dropdown was repositioned to sit beneath the top-right telemetry/status squares while retaining the small command-panel dropdown scale. The top-right homepage telemetry squares were reduced again, and the homepage header panel was extended downward so the dropdown now appears inside the bordered header region rather than hanging outside the line. The dropdown remains fixed in the same top-right application position and preserves the existing **View Reports**, **Email Current Report**, and **Print / Save PDF** actions.
+
+Validation completed:
+
+- Production build completed successfully with `pnpm build`; the only output was the existing Vite large-chunk advisory, not a blocking error.
+- Homepage visual validation confirmed the telemetry squares are smaller and the dropdown is located underneath them within the extended bordered header panel.
+- `/map` visual validation confirmed the global dropdown remains compact and in the same top-right location on a representative routed page.
+- No runtime blocking behavior was observed during representative browser checks.
+

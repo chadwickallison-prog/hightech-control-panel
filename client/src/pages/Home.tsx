@@ -162,7 +162,7 @@ export default function Home() {
       <div className="fixed inset-0 opacity-[0.18] mix-blend-screen" style={{ backgroundImage: `url(${metalTexture})`, backgroundSize: "cover", backgroundPosition: "center" }} aria-hidden="true" />
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_78%_16%,rgba(32,211,238,0.24),transparent_30%),linear-gradient(110deg,rgba(7,10,13,0.98)_0%,rgba(7,10,13,0.76)_48%,rgba(7,10,13,0.94)_100%)]" aria-hidden="true" />
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1500px] flex-col px-5 py-5 sm:px-7 lg:px-9">
-        <header className="mb-5 grid gap-4 border border-white/10 bg-black/35 px-5 py-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_310px]">
+        <header className="mb-5 grid gap-4 border border-white/10 bg-black/35 px-5 pb-16 pt-4 backdrop-blur-2xl lg:grid-cols-[280px_1fr_310px]">
           <section className="grid gap-3">
             <div className="flex items-center gap-3">
               <div className="grid h-12 w-12 place-items-center border border-cyan-300/40 bg-cyan-300/10 shadow-[0_0_34px_rgba(34,211,238,0.18)]">
@@ -200,11 +200,11 @@ export default function Home() {
               <span className="h-px w-20 bg-gradient-to-l from-transparent to-cyan-300/70" />
             </div>
           </section>
-          <section className="grid grid-cols-2 gap-3 text-right sm:grid-cols-4 lg:grid-cols-2">
+          <section className="grid grid-cols-2 gap-1.5 text-right sm:grid-cols-4 lg:grid-cols-2">
             {telemetry.map(([k, v]) => (
-              <div key={k} className="border border-white/10 bg-white/[0.04] px-3 py-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">{k}</p>
-                <p className="font-mono text-sm font-semibold text-cyan-100">{v}</p>
+              <div key={k} className="border border-white/10 bg-white/[0.04] px-2 py-1">
+                <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-slate-500">{k}</p>
+                <p className="font-mono text-[11px] font-semibold text-cyan-100">{v}</p>
               </div>
             ))}
           </section>

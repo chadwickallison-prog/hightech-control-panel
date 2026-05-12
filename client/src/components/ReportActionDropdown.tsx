@@ -54,14 +54,14 @@ export default function ReportActionDropdown() {
   };
 
   return (
-    <aside className="fixed right-5 top-5 z-50 w-[min(310px,calc(100vw-2.5rem))] print:hidden" aria-label="Report actions">
-      <label className="grid gap-1.5" htmlFor="global-report-action-select">
-        <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-500">Report Actions</span>
+    <aside className="fixed right-[max(1.25rem,calc((100vw-1500px)/2+3.5rem))] top-[8.15rem] z-50 w-[min(250px,calc(100vw-2.5rem))] print:hidden" aria-label="Report actions">
+      <label className="grid gap-1" htmlFor="global-report-action-select">
+        <span className="text-right font-mono text-[8px] uppercase tracking-[0.22em] text-slate-500">Report Actions</span>
         <select
           id="global-report-action-select"
           value={selectedAction}
           onChange={(event) => handleAction(event.target.value)}
-          className="w-full border border-cyan-300/24 bg-slate-950/88 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-100 outline-none backdrop-blur-2xl transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
+          className="w-full border border-cyan-300/24 bg-slate-950/88 px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-cyan-100 outline-none backdrop-blur-2xl transition duration-300 hover:border-cyan-200/60 focus:border-cyan-100 focus:ring-2 focus:ring-cyan-300/30"
           aria-label="Choose report action"
         >
           <option value="" className="bg-slate-950 text-cyan-50">

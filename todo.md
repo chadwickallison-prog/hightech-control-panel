@@ -135,4 +135,12 @@
 - [x] Include report actions in the dropdown for viewing reports, emailing reports, and printing or saving PDF.
 - [x] Place the dropdown consistently without covering page content or duplicating page-local reporting controls.
 - [x] Validate the production build, representative pages, and dropdown actions.
-- [ ] Save a checkpoint and report the updated version to the user.
+- [x] Save a checkpoint and report the updated version to the user.
+
+## Report Actions Layout Correction
+
+- [x] Identify the header/status panel and compact Report Actions dropdown placement rules causing the dropdown to sit outside the border.
+- [x] Make the top-right status squares smaller so they leave room for the report control inside the panel.
+- [x] Move the Report Actions dropdown underneath the status squares and keep it within the panel boundaries.
+- [x] Validate the updated layout on the homepage and representative routed pages, then run the production build.
+- [ ] Save a checkpoint and report the corrected version to the user.
