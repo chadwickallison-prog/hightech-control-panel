@@ -144,3 +144,13 @@
 - [x] Move the Report Actions dropdown underneath the status squares and keep it within the panel boundaries.
 - [x] Validate the updated layout on the homepage and representative routed pages, then run the production build.
 - [x] Save a checkpoint and report the corrected version to the user.
+
+## Reporting Removal and Operational Brain Interaction Update
+
+- [ ] Remove the global Report Actions dropdown from every page again.
+- [ ] Restore the top-right telemetry/status squares to their original size and header spacing.
+- [ ] Update the four small Operational Brain squares so each has a visible purpose label.
+- [ ] Make each Operational Brain square reveal its larger explanation panel only on hover or focus, with no large box visible when no square is active.
+- [ ] Make each Operational Brain square clickable so it performs the action described by its label.
+- [ ] Add slow circular motion to the central Operational Brain image/orb while preserving the high-tech command-panel aesthetic.
+- [ ] Validate homepage interactions and production build, then save a checkpoint.
