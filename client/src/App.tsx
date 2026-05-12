@@ -4,7 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
-import GlobalReportControls from "./components/GlobalReportControls";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import ActionWorkbench from "./pages/ActionWorkbench";
 import ControlDetail from "./pages/ControlDetail";
@@ -42,7 +41,6 @@ function App() {
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
-          <GlobalReportControls />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

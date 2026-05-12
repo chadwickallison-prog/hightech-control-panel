@@ -120,12 +120,4 @@
 - [x] Make each state open a full state page that shows city health and data-center rollups.
 - [x] Make each city open a full city/data-center page that lists devices, status, alerts, and operational actions.
 - [x] Validate the state-to-city-to-device drill-down flow, production build, and browser console health.
-- [x] Save a checkpoint and report the completed version to the user.
-
-## Global Report Selector and Print/PDF Controls
-
-- [x] Inspect shared app layout and major routed pages to identify the best consistent placement for the report selector and Print / Save PDF controls.
-- [x] Create a reusable high-tech report control component matching the provided selector/button visual style.
-- [x] Add the component to every page in the same location without breaking existing page-specific controls.
-- [x] Ensure the selector routes or changes reporting context appropriately and the Print / Save PDF control triggers the browser print workflow.
-- [x] Validate production build, browser rendering on representative pages, console health, and final checkpoint delivery.
+- [ ] Save a checkpoint and report the completed version to the user.

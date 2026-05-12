@@ -52,9 +52,3 @@ The Reporting Hub analysis actions were also changed from passive popup-style be
 Implemented and validated the frontend-only U.S. network health map workflow. The new `/map` page renders all 50 state tiles with visible state separation and red/yellow/black health coloring. Clicking California successfully opened `/map/ca`, and clicking California Metro Core successfully opened `/map/ca/california-metro-core` with data-center device rows, health-coded alerts, and operational action links. The Network Engineering Tools sidebar now includes a prominent amber `U.S. Network Map` entry that navigates to `/map`.
 
 Production build passed with `pnpm build`. Browser validation confirmed the state-to-city-to-device drill-down flow and the browser console showed no runtime output or errors during validation.
-
-## Global Report Selector and Print/PDF Controls Validation — 2026-05-11
-
-The production build completed successfully after adding the shared global report controls. Browser validation confirmed the Report System Selector and Print / Save PDF control render in a consistent fixed top-right position on the homepage and the U.S. network map page. The browser console showed no runtime output or errors after navigating between representative pages.
-
-A final Reporting Hub pass removed the older page-local header selector and top Print / Save PDF button so the fixed global control set is the single consistent top-right selector/action pair above the fold. The production build was rerun successfully, the Reporting Hub refreshed with only the global header controls visible in that location, and the browser console remained clear.
