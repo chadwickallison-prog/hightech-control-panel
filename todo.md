@@ -120,4 +120,19 @@
 - [x] Make each state open a full state page that shows city health and data-center rollups.
 - [x] Make each city open a full city/data-center page that lists devices, status, alerts, and operational actions.
 - [x] Validate the state-to-city-to-device drill-down flow, production build, and browser console health.
-- [ ] Save a checkpoint and report the completed version to the user.
+- [x] Save a checkpoint and report the completed version to the user.
+
+## Rollback to Previous Stable Version
+
+- [x] Rolled back the project from the latest global report-controls checkpoint to the previous stable checkpoint.
+- [x] Verified the restored source tree no longer includes the global report-controls component, selector ID, or fixed report-control text.
+- [x] Re-ran the production build successfully after rollback.
+- [x] Report the restored version to the user.
+
+## Compact Report Action Dropdown
+
+- [x] Add one compact report-action dropdown on every page, sized like the existing command-panel dropdowns rather than a large overlay.
+- [x] Include report actions in the dropdown for viewing reports, emailing reports, and printing or saving PDF.
+- [x] Place the dropdown consistently without covering page content or duplicating page-local reporting controls.
+- [x] Validate the production build, representative pages, and dropdown actions.
+- [ ] Save a checkpoint and report the updated version to the user.

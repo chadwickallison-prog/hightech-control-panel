@@ -52,3 +52,17 @@ The Reporting Hub analysis actions were also changed from passive popup-style be
 Implemented and validated the frontend-only U.S. network health map workflow. The new `/map` page renders all 50 state tiles with visible state separation and red/yellow/black health coloring. Clicking California successfully opened `/map/ca`, and clicking California Metro Core successfully opened `/map/ca/california-metro-core` with data-center device rows, health-coded alerts, and operational action links. The Network Engineering Tools sidebar now includes a prominent amber `U.S. Network Map` entry that navigates to `/map`.
 
 Production build passed with `pnpm build`. Browser validation confirmed the state-to-city-to-device drill-down flow and the browser console showed no runtime output or errors during validation.
+
+## Compact Report Action Dropdown Validation — May 12, 2026
+
+Implemented the revised report-access pattern as a single compact global dropdown, rather than the prior large overlay. The dropdown appears in the upper-right page location and uses the same compact command-panel visual language as the existing interface controls. Its options provide report access, email draft creation, and browser Print / Save PDF behavior from every routed page.
+
+Validation completed:
+
+- Production build completed successfully with `pnpm build` after adding the component and again after removing the duplicate Reporting Hub header controls.
+- Homepage and U.S. Network Map were opened in the browser to verify the control appears as one compact dropdown rather than a large selector/print overlay.
+- Reporting Hub was opened after cleanup and confirmed to show only the single global report-action dropdown in the header area; the previous local header report selector and large Print / Save PDF button were removed.
+- The View Reports dropdown action was triggered and verified to route to `/reporting`.
+- Browser console showed no runtime errors after representative page validation.
+
+Notes: Reporting Hub still retains its in-page report workflow controls lower in the content area, including email, print/PDF, XLS, and export-ready buttons. Those are page-specific content controls, while the new global dropdown is the consistent cross-page access point requested.
